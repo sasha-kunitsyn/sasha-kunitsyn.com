@@ -1,0 +1,20 @@
+---
+import { copy, languagePaths, identity, type Lang } from '../../../lib/site';
+import { listNotes } from '../../../lib/notes';
+import Page from '../../../layouts/Page.astro';
+import NoteCard from '../../../components/NoteCard.astro';
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const notes = await listNotes(lang);
+const t = copy[lang];
+---
+<Page {lang} kind="list" {notes} title={t.notes + ' — ' + identity.name} description={t.intro}>
+  <div class="reading">
+    <h1>{t.notes}</h1>
+    <p class="lead">{t.intro}</p>
+    <div class="cards">
+      {notes.map(note => <NoteCard {lang} {note} heading="h2" />)}
+    </div>
+  </div>
+</Page>
