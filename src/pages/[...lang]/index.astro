@@ -18,19 +18,21 @@ const title = identity.name + ' — ' + t.role;
       <div class="location"><Icon name="pin" size={17} />{t.location}</div>
       <h1>{identity.name} <em>— {t.role}</em></h1>
       <p>{t.bio}</p>
-      <div class="contacts">
-        <a href={identity.x} aria-label="X"><Icon name="x" size={17} /></a>
-        <a href={identity.github}><Icon name="github" />GitHub</a>
-        <a href={identity.email}><Icon name="mail" />Email</a>
-      </div>
     </div>
     <img class="alps" src="/images/alps.webp" srcset="/images/alps-small.webp 800w, /images/alps.webp 1260w" sizes="(max-width: 760px) 98vw, (max-width: 1220px) 50vw, 616px" width="1260" height="840" alt="" fetchpriority="high" />
   </section>
   <section class="row">
     <h2><Icon name="book" size={23} />{t.storyTitle}</h2>
-    <div class="prose">
-      {t.story.map(paragraph => <p>{paragraph}</p>)}
-      <p class="closing">{t.closing[0]}<br />{t.closing[1]}</p>
+    <div class="story">
+      <div class="prose">
+        {t.story.map(paragraph => <p>{paragraph}</p>)}
+        <p class="closing">{t.closing[0]}<br />{t.closing[1]}</p>
+      </div>
+      <div class="contacts">
+        <a class="primary" href={identity.x}><Icon name="x" />{t.follow}</a>
+        <a href={identity.github}><Icon name="github" />GitHub</a>
+        <a href={identity.email}><Icon name="mail" />Email</a>
+      </div>
     </div>
   </section>
   <section class="row">
