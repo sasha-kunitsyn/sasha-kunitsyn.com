@@ -76,20 +76,38 @@ h1 { font-size: clamp(2.5rem, 5vw, 3.9rem); font-weight: 640; letter-spacing: -.
   letter-spacing: -.012em;
 }
 .intro p { width: min(95%, 452px); text-wrap: pretty; line-height: 1.65 }
-.contacts { gap: 12px; margin-top: 32px }
+.contacts { flex-wrap: wrap; gap: 12px; margin-top: 32px }
 .contacts a {
   justify-content: center;
+  flex: none;
   gap: 9px;
+  height: 44px;
   background: var(--card);
-  border: 1px solid #29303a;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0 18px;
-  min-height: 44px;
   font-size: .94rem;
   font-weight: 500;
+  white-space: nowrap;
 }
-.contacts a { min-width: 46px }
-.contacts a:hover, .card:hover { border-color: #947a4c; background-color: #181a1d }
+.card:hover { border-color: #947a4c; background-color: #181a1d }
+.contacts a:hover {
+  color: var(--ink);
+  border-color: #3c4654;
+  background-color: #181a1d;
+}
+.contacts a.primary {
+  color: var(--gold);
+  background: var(--card);
+  border-color: #947a4c;
+}
+.contacts a.primary:hover {
+  color: #f3e6c4;
+  background: #191714;
+  border-color: var(--gold);
+}
+.story { min-width: 0 }
+.story .contacts { margin-top: 28px }
 .alps {
   position: absolute;
   z-index: -1;
@@ -149,8 +167,6 @@ footer a { gap: 6px; min-height: 44px }
   .intro { width: 51% }
   .alps { width: 54%; right: -4% }
   .row { grid-template-columns: 29% 67%; gap: 4% }
-  .contacts { gap: 9px }
-  .contacts a { padding-inline: 14px }
 }
 @media (max-width: 760px) {
   .shell { width: min(88%, 550px) }
@@ -163,7 +179,6 @@ footer a { gap: 6px; min-height: 44px }
   .hero em { font-size: .82em }
   .location { font-size: .75rem }
   .intro p { width: 100% }
-  .contacts { margin-top: 25px }
   .alps { position: static; transform: none; width: 110%; align-self: center }
   .row { display: flex; flex-direction: column; gap: 23px; padding: 38px 0 }
   .row > h2 { gap: 11px; font-size: 1.4rem }
