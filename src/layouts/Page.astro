@@ -15,6 +15,7 @@ type Props = {
   | { kind: 'home' | 'error' }
   | { kind: 'list'; notes: Note[] }
   | { kind: 'article'; note: Note }
+  | { kind: 'page'; path: string }
 );
 
 const props = Astro.props;
@@ -24,30 +25,58 @@ const home = pathFor(lang);
 const origin = Astro.site!.origin;
 const absolute = (path: string) => new URL(path, origin).href;
 const isError = kind === 'error';
-const path = kind === 'article' ? 'notes/' + slugOf(props.note) + '/' : kind === 'list' ? 'notes/' : '';
+const path = props.kind === 'article' ? 'notes/' + slugOf(props.note) + '/'
+  : props.kind === 'list' ? 'notes/'
+  : props.kind === 'page' ? props.path : '';
 const url = absolute(isError ? '/404.html' : pathFor(lang, path));
 const image = absolute('/images/quiet-builder.jpg');
 const avatar = '/images/sasha-avatar.jpg';
 const hasAvatar = existsSync('public' + avatar);
+const brand = 'Sasha Kunitsyn — A Quiet Builder';
+const imageAlt = lang === 'uk'
+  ? 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.'
+  : 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany';
+const personId = origin + '/#sasha-kunitsyn';
+const author = { '@id': personId };
 const person = {
-  '@type': 'Person', '@id': origin + '/#sasha-kunitsyn',
-  name: identity.name, alternateName: ['Олександр Куніцин', 'Саша Куніцин'],
-  description: t.bio, url: origin, email: identity.email,
+  '@type': 'Person', '@id': personId,
+  name: identity.name, alternateName: ['Oleksandr Kunitsyn', 'Олександр Куніцин', 'Саша Куніцин'],
+  description: t.bio, url: origin + '/', email: identity.email.replace(/^mailto:/, ''),
+  nationality: { '@type': 'Country', name: 'Ukraine' },
   homeLocation: { '@type': 'Place', name: identity.location },
+  knowsAbout: ['AI agents', 'digital products', 'practical AI systems', 'workflow automation', 'static websites'],
   sameAs: [identity.x, identity.github],
   ...(hasAvatar && { image: absolute(avatar) }),
 };
+const website = {
+  '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: brand,
+  inLanguage: ['en', 'uk'], publisher: author,
+};
 const article = (entry: Note) => ({
   '@type': 'Article', headline: entry.data.title, description: entry.data.description,
-  datePublished: entry.data.published, author: person, image, inLanguage: lang,
+  datePublished: entry.data.published,
+  dateModified: entry.data.updated ?? entry.data.modified ?? entry.data.published,
+  author, publisher: author, image, inLanguage: lang,
   url: absolute(pathFor(lang, 'notes/' + slugOf(entry) + '/')),
 });
+const breadcrumb = (items: { name: string; item: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
+});
+const pageNode = props.kind === 'article' ? { ...article(props.note), mainEntityOfPage: url }
+  : props.kind === 'list' ? { '@type': 'CollectionPage', url, inLanguage: lang, name: title, description, hasPart: props.notes.map(article) }
+  : props.kind === 'page' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description }
+  : { '@type': 'ProfilePage', url, inLanguage: lang, name: title, description, mainEntity: author };
+const trail = [
+  { name: t.home, item: absolute(home) },
+  { name: t.notes, item: absolute(pathFor(lang, 'notes/')) },
+  ...(props.kind === 'article' ? [{ name: props.note.data.title, item: url }] : []),
+];
 const schema = {
   '@context': 'https://schema.org',
-  ...(kind === 'article' ? { ...article(props.note), mainEntityOfPage: url }
-    : kind === 'list' ? { '@type': 'CollectionPage', url, inLanguage: lang, name: title, description, hasPart: props.notes.map(article) }
-    : { '@type': 'ProfilePage', url, inLanguage: lang, name: title, description, mainEntity: person }),
+  '@graph': [person, website, pageNode, ...(props.kind === 'list' || props.kind === 'article' ? [breadcrumb(trail)] : [])],
 };
+const onPrivacy = props.kind === 'page' && props.path === 'privacy/';
 ---
 <!doctype html>
 <html lang={lang} id="top">
@@ -68,7 +97,7 @@ const schema = {
       </>
     )}
     <meta property="og:type" content={kind === 'article' ? 'article' : kind === 'home' ? 'profile' : 'website'} />
-    <meta property="og:site_name" content="Sasha Kunitsyn — A Quiet Builder" />
+    <meta property="og:site_name" content={brand} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'uk_UA'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -76,14 +105,14 @@ const schema = {
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany" />
+    <meta property="og:image:alt" content={imageAlt} />
     {kind === 'article' && <meta property="article:published_time" content={props.note.data.published} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@sasha_kunitsyn" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <meta name="twitter:image:alt" content="Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany" />
+    <meta name="twitter:image:alt" content={imageAlt} />
   </head>
   <body>
     <a class="skip" href="#content">{t.skip}</a>
@@ -106,7 +135,10 @@ const schema = {
     <main id="content" class="shell"><slot /></main>
     <footer class="shell">
       <span>© {new Date().getUTCFullYear()} {identity.name}</span>
-      <a href="#top">{t.top} <Icon name="up" size={15} /></a>
+      <nav aria-label={lang === 'uk' ? 'Підвал' : 'Footer'}>
+        <a href={pathFor(lang, 'privacy/')} aria-current={onPrivacy ? 'page' : undefined}>{t.privacy}</a>
+        <a href="#top">{t.top} <Icon name="up" size={15} /></a>
+      </nav>
     </footer>
   </body>
 </html>

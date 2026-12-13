@@ -1,0 +1,21 @@
+---
+import { copy, identity, languagePaths, type Lang } from '../../lib/site';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const email = identity.email.replace(/^mailto:/, '');
+---
+<Page lang={lang} kind="page" path="privacy/" title={t.privacy + ' — ' + identity.name} description={t.privacyDescription}>
+  <div class="reading">
+    <h1>{t.privacy}</h1>
+    <div class="prose">
+      {t.privacyBody.map(paragraph => {
+        const [before, after] = paragraph.split(email);
+        return <p>{before}{after !== undefined && <a href={identity.email}>{email}</a>}{after}</p>;
+      })}
+    </div>
+  </div>
+</Page>

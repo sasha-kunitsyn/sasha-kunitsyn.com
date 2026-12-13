@@ -9,6 +9,8 @@ const notes = defineCollection({
     title: z.string().min(1),
     description: z.string().min(1),
     published: z.iso.date(),
+    updated: z.iso.date().optional(),
+    modified: z.iso.date().optional(),
   }),
 });
 
