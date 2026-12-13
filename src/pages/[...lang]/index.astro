@@ -30,7 +30,7 @@ const title = identity.name + ' — ' + t.role;
     <h2><Icon name="book" size={23} />{t.storyTitle}</h2>
     <div class="prose">
       {t.story.map(paragraph => <p>{paragraph}</p>)}
-      <p class="closing">{t.closing}</p>
+      <p class="closing">{t.closing[0]}<br />{t.closing[1]}</p>
     </div>
   </section>
   <section class="row">
