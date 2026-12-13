@@ -1,15 +1,18 @@
 ---
 number: 1
 title: "How my AI agent saves chat transcripts to GitHub"
-description: "ScribeMD turns long conversations on grok.com into clean Markdown files and saves them directly to my GitHub inbox."
+description: "ScribeMD turns long conversations on grok.com, including Grok Bots, into clean Markdown files and saves them directly to my GitHub inbox."
 published: "2026-12-13"
+updated: "2026-12-13"
 ---
 
 When I return to a project the next evening, I want to pick up where I left off. A short summary can tell me what I decided. Sometimes what I need is the exchange that led to that decision.
 
+<img src="/images/ai-md-exporter-markdown-export.webp" width="1672" height="941" alt="AI MD Exporter — local Chrome extension exporting ChatGPT, Claude, Gemini, and Grok chats into organized Markdown (.md) files for Obsidian, GitHub, or a new AI chat" decoding="async" />
+
 ## From a chat to a Markdown file
 
-I use ScribeMD, one of my AI agents, with a custom Chrome extension called **MD AI Chat Exporter v2.1.0**. Here’s the path a conversation takes.
+I use ScribeMD, one of my AI agents, with a Chrome extension called **[AI MD Exporter v2.3.0](https://github.com/sasha-kunitsyn/ai-md-exporter)**. The source is public, in English, under the MIT license. Version 2.3.0 adds support for Grok Bots (`grok.com/bot/...`). Here’s the path a conversation takes.
 
 1. ScribeMD uses the extension to export a long working conversation from `grok.com`.
 2. The extension turns the full exchange into a clean Markdown file. In my setup, one chat is about **97–105 KB**.
