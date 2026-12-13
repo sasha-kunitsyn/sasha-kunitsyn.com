@@ -11,8 +11,9 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const notes = await listNotes(lang);
 const title = identity.name + ' — ' + t.role;
+const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.location + '.';
 ---
-<Page {lang} {title} description={t.bio + ' ' + t.location + '.'} kind="home">
+<Page {lang} {title} {description} kind="home">
   <section class="hero">
     <div class="intro">
       <div class="location"><Icon name="pin" size={17} />{t.location}</div>

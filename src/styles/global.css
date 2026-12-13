@@ -147,6 +147,7 @@ time::before { content: '·'; margin-right: 15px }
 .text-link { width: fit-content; gap: 8px; color: var(--gold); font-size: .95rem; min-height: 36px }
 .text-link:hover { color: var(--ink) }
 .reading { max-width: 720px; margin: clamp(50px, 6vw, 84px) auto }
+.reading > .prose { margin-top: 22px }
 .lead { margin: 22px 0 40px }
 article .meta { margin: 44px 0 16px }
 article h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.17; letter-spacing: -.04em }
@@ -160,7 +161,8 @@ article h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.17; letter-spacin
 .prose code { font: .91em var(--mono); color: var(--gold) }
 .prose img { max-width: 100%; height: auto }
 .error .closing { font-size: 4rem; margin-bottom: .3em }
-footer { justify-content: space-between; min-height: 90px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted) }
+footer { justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; min-height: 90px; padding-block: 16px 12px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted) }
+footer nav { gap: clamp(14px, 2vw, 22px) }
 footer a { gap: 6px; min-height: 44px }
 @media (max-width: 960px) {
   .shell { width: 90% }

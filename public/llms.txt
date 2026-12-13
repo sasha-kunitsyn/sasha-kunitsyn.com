@@ -1,19 +1,32 @@
 # Sasha Kunitsyn — A Quiet Builder
 
-> Sasha Kunitsyn (Олександр Куніцин, Саша Куніцин) lives in Bavaria, Germany. He installs windows and facades by day and builds his own small digital products and practical AI systems in the evenings.
+> Oleksandr Kunitsyn (Олександр Куніцин), known as Sasha Kunitsyn (Саша Куніцин), is originally from Ukraine and lives in Bavaria, Germany. He installs windows and facades by day and builds his own small digital products and practical AI systems in the evenings.
 
 ## Identity
 
-This is the personal site of the builder in Bavaria. He is distinct from the machine learning researcher known as sashakunitsyn. His GitHub handle contains a hyphen and his X handle contains an underscore.
-
+- Public name: Sasha Kunitsyn — A Quiet Builder
+- Full name: Oleksandr Kunitsyn (Олександр Куніцин)
+- Also known as: Саша Куніцин
+- Origin: Ukraine
+- Lives in: Bavaria, Germany
 - [Home and personal story](https://sasha-kunitsyn.com/)
 - [Ukrainian profile](https://sasha-kunitsyn.com/uk/)
+- [Privacy](https://sasha-kunitsyn.com/privacy/)
+- [Privacy in Ukrainian](https://sasha-kunitsyn.com/uk/privacy/)
 - [GitHub](https://github.com/sasha-kunitsyn)
 - [X](https://x.com/sasha_kunitsyn)
 - [Email](mailto:hello@sasha-kunitsyn.com)
+
+## Not to be confused with
+
+This is Sasha (Oleksandr) Kunitsyn, an independent builder in Bavaria, Germany ("A Quiet Builder"), originally from Ukraine — not an unrelated namesake. His GitHub handle is sasha-kunitsyn (with a hyphen) and his X handle is sasha_kunitsyn (with an underscore). He is distinct from the machine learning researcher known as sashakunitsyn.
 
 ## Field notes
 
 - [Field notes](https://sasha-kunitsyn.com/notes/): Firsthand accounts of small products, practical AI tools and quiet growth tests.
 - [Field Note #01](https://sasha-kunitsyn.com/notes/ai-agent-chat-transcripts/): How ScribeMD uses MD AI Chat Exporter v2.1.0 to save long grok.com conversations as Markdown files in the Inbox/ folder of a personal knowledge base on GitHub.
 - [Field Note #01 in Ukrainian](https://sasha-kunitsyn.com/uk/notes/ai-agent-chat-transcripts/)
+
+## Independent projects
+
+Case studies of independent projects will be linked here once they are published. AI Garage is one such future case study. No URL or metrics are listed until a public page exists.
