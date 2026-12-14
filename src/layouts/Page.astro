@@ -73,9 +73,16 @@ const software = props.kind === 'tool' ? {
   author, url, description, downloadUrl: exporter.downloadUrl,
   image: absolute(exporter.image),
 } : undefined;
+const videoId = url + '#install-guide';
+const installVideo = props.kind === 'tool' ? {
+  '@type': 'VideoObject', '@id': videoId,
+  name: t.tool.videoName, description: t.tool.videoAlt,
+  contentUrl: absolute(exporter.video), thumbnailUrl: absolute(exporter.poster),
+  uploadDate: exporter.uploadDate, duration: exporter.duration,
+} : undefined;
 const pageNode = props.kind === 'article' ? { ...article(props.note), mainEntityOfPage: url }
   : props.kind === 'list' ? { '@type': 'CollectionPage', url, inLanguage: lang, name: title, description, hasPart: props.notes.map(article) }
-  : props.kind === 'tool' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description, mainEntity: { '@id': softwareId } }
+  : props.kind === 'tool' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description, mainEntity: { '@id': softwareId }, video: { '@id': videoId } }
   : props.kind === 'page' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description }
   : { '@type': 'ProfilePage', url, inLanguage: lang, name: title, description, mainEntity: author };
 const trail = [
@@ -85,7 +92,7 @@ const trail = [
 ];
 const schema = {
   '@context': 'https://schema.org',
-  '@graph': [person, website, pageNode, ...(software ? [software] : []), ...(props.kind === 'list' || props.kind === 'article' ? [breadcrumb(trail)] : [])],
+  '@graph': [person, website, pageNode, ...(software ? [software] : []), ...(installVideo ? [installVideo] : []), ...(props.kind === 'list' || props.kind === 'article' ? [breadcrumb(trail)] : [])],
 };
 const onPrivacy = props.kind === 'page' && props.path === 'privacy/';
 ---
