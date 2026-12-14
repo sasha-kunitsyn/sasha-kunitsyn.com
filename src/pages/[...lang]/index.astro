@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../lib/site';
+import { copy, exporter, identity, languagePaths, pathFor, type Lang } from '../../lib/site';
 import { listNotes } from '../../lib/notes';
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
@@ -45,6 +45,9 @@ const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.lo
   </section>
   <section id="now" class="row">
     <h2><Icon name="box" size={23} />{t.projects}</h2>
-    <div class="prose"><p>{t.status}</p></div>
+    <div class="prose">
+      <p>{t.status}</p>
+      <p><a href={pathFor(lang, exporter.path)}>{exporter.name}</a> {t.tool.homeTail}</p>
+    </div>
   </section>
 </Page>

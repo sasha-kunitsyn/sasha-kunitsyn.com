@@ -1,0 +1,45 @@
+---
+import { copy, exporter, languagePaths, type Lang } from '../../../lib/site';
+import Page from '../../../layouts/Page.astro';
+import Icon from '../../../components/Icon.astro';
+
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].tool;
+---
+<Page lang={lang} kind="tool" path={exporter.path} title={t.title} description={t.description}>
+  <div class="reading tool">
+    <h1>{exporter.name}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="cta">
+      <a class="download" href={exporter.downloadUrl}>
+        <Icon name="download" size={22} />
+        <span>{t.download}</span>
+        <span class="version">v{exporter.version}</span>
+      </a>
+    </p>
+    <div class="prose">
+      <h2>{t.install}</h2>
+      <ol>
+        {t.steps.map(step => (
+          <li>
+            {step.map(part => part.mark === 'code'
+              ? <code>{part.text}</code>
+              : part.mark === 'strong'
+                ? <strong>{part.text}</strong>
+                : part.text)}
+          </li>
+        ))}
+      </ol>
+      <p>{t.after}</p>
+      <div class="screencast">
+        <p>{t.video}</p>
+      </div>
+      <h2>{t.does}</h2>
+      <p>{t.summary}</p>
+      <p class="source"><a href={exporter.repoUrl}>{t.source}</a></p>
+      <img src={exporter.image} width={exporter.imageWidth} height={exporter.imageHeight} alt={t.imageAlt} />
+    </div>
+  </div>
+</Page>

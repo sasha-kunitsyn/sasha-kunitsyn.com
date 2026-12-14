@@ -24,8 +24,13 @@ This is Sasha (Oleksandr) Kunitsyn, an independent builder in Bavaria, Germany (
 ## Field notes
 
 - [Field notes](https://sasha-kunitsyn.com/notes/): Firsthand accounts of small products, practical AI tools and quiet growth tests.
-- [Field Note #01](https://sasha-kunitsyn.com/notes/ai-agent-chat-transcripts/): How ScribeMD uses [AI MD Exporter v2.3.0](https://github.com/sasha-kunitsyn/ai-md-exporter) (MIT, English) to save long grok.com conversations, including Grok Bots at grok.com/bot/..., as Markdown files in the Inbox/ folder of a personal knowledge base on GitHub.
+- [Field Note #01](https://sasha-kunitsyn.com/notes/ai-agent-chat-transcripts/): How ScribeMD uses [AI MD Exporter v2.3.0](https://sasha-kunitsyn.com/tools/ai-md-exporter/) (MIT, English, [source](https://github.com/sasha-kunitsyn/ai-md-exporter)) to save long grok.com conversations, including Grok Bots at grok.com/bot/..., as Markdown files in the Inbox/ folder of a personal knowledge base on GitHub.
 - [Field Note #01 in Ukrainian](https://sasha-kunitsyn.com/uk/notes/ai-agent-chat-transcripts/)
+
+## Tools
+
+- [AI MD Exporter v2.3.0](https://sasha-kunitsyn.com/tools/ai-md-exporter/): Free Chrome extension. One button saves ChatGPT, Claude, Gemini, and Grok chats, including Grok Bots at grok.com/bot/..., as clean Markdown. It runs locally in the browser. MIT license. [Source](https://github.com/sasha-kunitsyn/ai-md-exporter).
+- [AI MD Exporter in Ukrainian](https://sasha-kunitsyn.com/uk/tools/ai-md-exporter/)
 
 ## Independent projects
 
