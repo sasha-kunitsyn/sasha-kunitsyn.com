@@ -1,6 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
-import { copy, identity, locales, pathFor, type Lang } from '../lib/site';
+import { copy, exporter, identity, locales, pathFor, type Lang } from '../lib/site';
 import { slugOf, type Note } from '../lib/notes';
 import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter/wght.css';
@@ -15,7 +15,7 @@ type Props = {
   | { kind: 'home' | 'error' }
   | { kind: 'list'; notes: Note[] }
   | { kind: 'article'; note: Note }
-  | { kind: 'page'; path: string }
+  | { kind: 'page' | 'tool'; path: string }
 );
 
 const props = Astro.props;
@@ -27,7 +27,7 @@ const absolute = (path: string) => new URL(path, origin).href;
 const isError = kind === 'error';
 const path = props.kind === 'article' ? 'notes/' + slugOf(props.note) + '/'
   : props.kind === 'list' ? 'notes/'
-  : props.kind === 'page' ? props.path : '';
+  : props.kind === 'page' || props.kind === 'tool' ? props.path : '';
 const url = absolute(isError ? '/404.html' : pathFor(lang, path));
 const image = absolute('/images/quiet-builder.jpg');
 const avatar = '/images/sasha-avatar.jpg';
@@ -63,8 +63,19 @@ const breadcrumb = (items: { name: string; item: string }[]) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
 });
+const softwareId = url + '#software';
+const software = props.kind === 'tool' ? {
+  '@type': 'SoftwareApplication', '@id': softwareId,
+  name: exporter.name, softwareVersion: exporter.version,
+  applicationCategory: 'BrowserApplication', operatingSystem: 'Chrome',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  license: 'https://opensource.org/licenses/MIT',
+  author, url, description, downloadUrl: exporter.downloadUrl,
+  image: absolute(exporter.image),
+} : undefined;
 const pageNode = props.kind === 'article' ? { ...article(props.note), mainEntityOfPage: url }
   : props.kind === 'list' ? { '@type': 'CollectionPage', url, inLanguage: lang, name: title, description, hasPart: props.notes.map(article) }
+  : props.kind === 'tool' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description, mainEntity: { '@id': softwareId } }
   : props.kind === 'page' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description }
   : { '@type': 'ProfilePage', url, inLanguage: lang, name: title, description, mainEntity: author };
 const trail = [
@@ -74,7 +85,7 @@ const trail = [
 ];
 const schema = {
   '@context': 'https://schema.org',
-  '@graph': [person, website, pageNode, ...(props.kind === 'list' || props.kind === 'article' ? [breadcrumb(trail)] : [])],
+  '@graph': [person, website, pageNode, ...(software ? [software] : []), ...(props.kind === 'list' || props.kind === 'article' ? [breadcrumb(trail)] : [])],
 };
 const onPrivacy = props.kind === 'page' && props.path === 'privacy/';
 ---

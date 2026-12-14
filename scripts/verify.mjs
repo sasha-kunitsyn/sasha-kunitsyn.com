@@ -15,6 +15,8 @@ for (const bot of ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'Perp
 includes(robots, 'Sitemap: ' + origin + '/sitemap-index.xml', 'robots.txt');
 const llms = read('llms.txt');
 includes(llms, origin + '/notes/ai-agent-chat-transcripts/', 'llms.txt');
+includes(llms, origin + '/tools/ai-md-exporter/', 'llms.txt');
+includes(llms, origin + '/uk/tools/ai-md-exporter/', 'llms.txt');
 includes(llms, origin + '/privacy/', 'llms.txt');
 includes(llms, origin + '/uk/privacy/', 'llms.txt');
 includes(llms, 'Oleksandr Kunitsyn', 'llms.txt');
@@ -31,7 +33,7 @@ assert.ok(!/https?:\/\/\S*garage/i.test(llms), 'llms.txt invents an AI Garage UR
 const files = readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html')).map(f => f.replaceAll('\\', '/'));
 const slugs = lang => readdirSync('src/content/notes/' + lang).filter(f => f.endsWith('.md')).sort();
 assert.deepEqual(slugs('uk'), slugs('en'), 'Missing note translation');
-const routes = ['', 'notes/', 'privacy/', ...slugs('en').map(file => 'notes/' + file.slice(0, -3) + '/')];
+const routes = ['', 'notes/', 'privacy/', 'tools/ai-md-exporter/', ...slugs('en').map(file => 'notes/' + file.slice(0, -3) + '/')];
 const expected = ['404.html', ...routes.flatMap(route => [route + 'index.html', 'uk/' + route + 'index.html'])];
 assert.deepEqual(files.sort(), expected.sort(), 'Unexpected routes');
 
@@ -49,6 +51,39 @@ const ukHomeDescription = 'Олександр (Саша) Куніцин — Quie
 const imageAlt = {
   en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany',
   uk: 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.',
+};
+const siteSource = readFileSync('src/lib/site.ts', 'utf8');
+const downloadUrl = siteSource.match(/downloadUrl: '([^']+)'/)?.[1];
+assert.ok(downloadUrl, 'downloadUrl missing from src/lib/site.ts');
+assert.equal(siteSource.split(downloadUrl).length, 2, 'download URL should be defined once');
+assert.ok(downloadUrl.startsWith('https://github.com/sasha-kunitsyn/ai-md-exporter/'), downloadUrl);
+const toolCopy = {
+  en: {
+    description: 'A free Chrome extension. One button saves ChatGPT, Claude, Gemini, and Grok chats as clean Markdown. It runs in your browser. MIT license.',
+    download: 'Download',
+    install: 'Install in 3 simple steps',
+    unzip: 'Unzip the downloaded file.',
+    mode: 'Developer mode',
+    unpacked: 'Load unpacked',
+    after: 'After this, an Export button appears on ChatGPT, Claude, Gemini, and Grok chats.',
+    video: 'Short screencast coming soon',
+    summary: 'It exports ChatGPT, Claude, Gemini, and Grok chats, including Grok Bots (grok.com/bot/...), to clean Markdown. It runs locally in your browser, and it is free under the MIT license.',
+    source: 'Source on GitHub',
+    alt: 'Illustration of AI MD Exporter: ChatGPT, Claude, Gemini, and Grok chats become Markdown files through one Export button. A badge says 100% local.',
+  },
+  uk: {
+    description: 'Безкоштовне розширення для Chrome. Одна кнопка зберігає чати ChatGPT, Claude, Gemini та Grok як чистий Markdown. Працює у браузері. Ліцензія MIT.',
+    download: 'Завантажити',
+    install: 'Встановіть за 3 прості кроки',
+    unzip: 'Розпакуйте завантажений файл.',
+    mode: 'режим розробника',
+    unpacked: 'Завантажити розпаковане',
+    after: 'Після цього на чатах ChatGPT, Claude, Gemini та Grok з’явиться кнопка Export.',
+    video: 'Коротке відео з’явиться незабаром',
+    summary: 'Зберігає чати ChatGPT, Claude, Gemini та Grok, зокрема Grok Bots (grok.com/bot/...), як чистий Markdown. Працює локально у вашому браузері, безкоштовно, ліцензія MIT.',
+    source: 'Вихідний код на GitHub',
+    alt: 'Ілюстрація AI MD Exporter: чати ChatGPT, Claude, Gemini та Grok стають Markdown-файлами через одну кнопку Export. Позначка «100% локально».',
+  },
 };
 const privacyCopy = {
   en: [
@@ -104,6 +139,13 @@ for (const file of files) {
     const href = origin + (code === 'uk' ? '/uk' : '') + base;
     includes(html, 'hreflang="' + code + '" href="' + href + '"', file);
   }
+  const englishHref = origin + base;
+  includes(sitemap, 'hreflang="en" href="' + englishHref + '"', file);
+  includes(sitemap, 'hreflang="uk" href="' + origin + (base === '/' ? '/uk/' : '/uk' + base) + '"', file);
+  includes(sitemap, 'hreflang="x-default" href="' + englishHref + '"', file);
+  if (path === '/' || path === '/uk/') {
+    includes(html, 'href="' + (lang === 'uk' ? '/uk' : '') + '/tools/ai-md-exporter/"', file);
+  }
   if (path === '/') includes(visible, "I'm originally from Ukraine, and now I live in Germany.", file);
   if (path === '/uk/') {
     includes(visible, 'Мене звати Олександр Куніцин, але всі кличуть Саша.', file);
@@ -149,7 +191,7 @@ for (const file of files) {
   assert.equal(website.name, 'Sasha Kunitsyn — A Quiet Builder');
   assert.deepEqual(website.inLanguage, ['en', 'uk']);
   assert.deepEqual(website.publisher, { '@id': personId });
-  const primaryType = base === '/' ? 'ProfilePage' : base === '/notes/' ? 'CollectionPage' : base === '/privacy/' ? 'WebPage' : 'Article';
+  const primaryType = base === '/' ? 'ProfilePage' : base === '/notes/' ? 'CollectionPage' : base === '/privacy/' || base === '/tools/ai-md-exporter/' ? 'WebPage' : 'Article';
   const primary = one(primaryType);
   assert.equal(primary.url, url);
   assert.equal(primary.inLanguage, lang);
@@ -186,6 +228,55 @@ for (const file of files) {
     assert.equal(crumbs.itemListElement[1].item, origin + (lang === 'uk' ? '/uk/notes/' : '/notes/'));
     assert.equal(crumbs.itemListElement[2].item, url);
     assert.deepEqual(crumbs.itemListElement.map(item => item.position), [1, 2, 3]);
+  }
+  if (base === '/notes/ai-agent-chat-transcripts/') {
+    includes(html, 'href="' + (lang === 'uk' ? '/uk' : '') + '/tools/ai-md-exporter/"', file);
+  }
+  if (base === '/tools/ai-md-exporter/') {
+    const copy = toolCopy[lang];
+    const software = one('SoftwareApplication');
+    assert.equal(software.name, 'AI MD Exporter');
+    assert.equal(software.softwareVersion, '2.3.0');
+    assert.equal(software.applicationCategory, 'BrowserApplication');
+    assert.equal(software.operatingSystem, 'Chrome');
+    assert.equal(software.offers['@type'], 'Offer');
+    assert.equal(software.offers.price, '0');
+    assert.equal(software.offers.priceCurrency, 'USD');
+    assert.ok(String(software.license).includes('MIT'), file + ' license');
+    assert.deepEqual(software.author, { '@id': personId });
+    assert.equal(software.downloadUrl, downloadUrl);
+    assert.equal(software.url, url);
+    assert.equal(software.description, copy.description);
+    assert.equal(software.image, origin + '/images/ai-md-exporter-markdown-export.webp');
+    assert.deepEqual(primary.mainEntity, { '@id': software['@id'] });
+    assert.equal(ofType('BreadcrumbList').length, 0);
+    includes(html, 'href="' + downloadUrl + '"', file);
+    includes(html, 'href="https://github.com/sasha-kunitsyn/ai-md-exporter"', file);
+    includes(html, 'src="/images/ai-md-exporter-markdown-export.webp"', file);
+    includes(html, 'name="description" content="' + copy.description + '"', file);
+    includes(html, 'property="og:description" content="' + copy.description + '"', file);
+    includes(html, 'property="og:title" content="AI MD Exporter v2.3.0 — Sasha Kunitsyn"', file);
+    includes(visible, '>' + copy.download + '<', file);
+    includes(visible, 'v2.3.0', file);
+    for (const part of [copy.install, copy.unzip, 'chrome://extensions', copy.mode, copy.unpacked, copy.after, copy.video, copy.summary, copy.source, copy.alt]) {
+      includes(visible, part, file);
+    }
+    assert.ok(!/<iframe|youtube|vimeo|<video/i.test(html), file + ' embeds a video');
+    if (lang === 'en') {
+      const main = html.match(/<main\b[^>]*>[\s\S]*<\/main>/)[0];
+      assert.doesNotMatch(main, /\p{Script=Cyrillic}/u, file + ' main has Cyrillic');
+      const bits = [
+        html.match(/<title>([^<]*)<\/title>/)[1],
+        html.match(/name="description" content="([^"]*)"/)[1],
+        html.match(/property="og:title" content="([^"]*)"/)[1],
+        html.match(/property="og:description" content="([^"]*)"/)[1],
+        html.match(/name="twitter:title" content="([^"]*)"/)[1],
+        html.match(/name="twitter:description" content="([^"]*)"/)[1],
+      ];
+      for (const bit of bits) assert.doesNotMatch(bit, /\p{Script=Cyrillic}/u, file + ' metadata has Cyrillic');
+    }
+  } else {
+    assert.equal(ofType('SoftwareApplication').length, 0, file + ' unexpected SoftwareApplication');
   }
 }
 assert.ok(statSync('dist/images/quiet-builder.jpg').size > 0);

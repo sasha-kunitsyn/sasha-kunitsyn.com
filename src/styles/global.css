@@ -149,6 +149,66 @@ time::before { content: '·'; margin-right: 15px }
 .reading { max-width: 720px; margin: clamp(50px, 6vw, 84px) auto }
 .reading > .prose { margin-top: 22px }
 .lead { margin: 22px 0 40px }
+.tool .lead { margin-bottom: 28px }
+.tool .cta { margin: 0 }
+.tool .prose { margin-top: 40px }
+.tool .prose > h2:first-child { margin-top: 0 }
+.tool .download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 22px 0 26px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #1c160c;
+  font-size: 1.35rem;
+  font-weight: 640;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+.tool .download:hover { color: #1c160c; background: #e6c98a }
+.tool .download:focus-visible { outline-color: var(--ink) }
+.tool .download .version {
+  font: 600 .78rem/1 var(--mono);
+  letter-spacing: .04em;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(28, 22, 12, .12);
+  white-space: nowrap;
+}
+.screencast {
+  display: grid;
+  place-items: center;
+  min-height: 168px;
+  margin-block: 1.75em;
+  padding: 32px 24px;
+  border: 1px dashed #3c4654;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 42%, rgba(214, 178, 110, .08), transparent 68%), #10141a;
+  text-align: center;
+}
+.prose .screencast p {
+  margin: 0;
+  max-width: 16em;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+.prose .screencast p::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  margin: 0 auto 16px;
+  background: var(--gold);
+}
+.prose p.source { margin-top: .65em; font-size: .95rem }
+.prose p.source a { color: var(--muted) }
+.prose p.source a:hover { color: var(--gold) }
 article .meta { margin: 44px 0 16px }
 article h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.17; letter-spacing: -.04em }
 .byline { margin-block: 20px 38px; padding-bottom: 30px; border-bottom: 1px solid var(--line); font-size: .94rem }
@@ -196,6 +256,8 @@ footer a { gap: 6px; min-height: 44px }
   .meta { font-size: .72rem; column-gap: 9px }
   time::before { margin-right: 9px }
   .card :is(h2,h3) { font-size: 1.23rem }
+  .tool .download { width: 100%; min-height: 60px; padding-inline: 16px; font-size: 1.2rem; gap: 10px }
+  .screencast { min-height: 148px; padding: 28px 18px }
   footer { font-size: .8rem; min-height: 76px }
 }
 @media (max-width: 560px) {

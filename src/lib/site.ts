@@ -14,6 +14,18 @@ export const languagePaths = () => locales.map(lang => ({
 }));
 export const pathFor = (lang: Lang, path = '') => (lang === 'uk' ? '/uk/' : '/') + path;
 
+/** Chrome extension download. Change downloadUrl when a GitHub Release asset exists. */
+export const exporter = {
+  name: 'AI MD Exporter',
+  version: '2.3.0',
+  path: 'tools/ai-md-exporter/',
+  downloadUrl: 'https://github.com/sasha-kunitsyn/ai-md-exporter/archive/refs/heads/main.zip',
+  repoUrl: 'https://github.com/sasha-kunitsyn/ai-md-exporter',
+  image: '/images/ai-md-exporter-markdown-export.webp',
+  imageWidth: 1672,
+  imageHeight: 941,
+} as const;
+
 export const copy = {
   en: {
     home: 'Home', notes: 'Field Notes', now: 'Now', skip: 'Skip to content',
@@ -45,6 +57,35 @@ export const copy = {
       'If you email me at hello@sasha-kunitsyn.com, I only see what you send and use it to reply.',
       'Questions? Write to hello@sasha-kunitsyn.com.',
     ],
+    tool: {
+      title: `AI MD Exporter v${exporter.version} — Sasha Kunitsyn`,
+      description: 'A free Chrome extension. One button saves ChatGPT, Claude, Gemini, and Grok chats as clean Markdown. It runs in your browser. MIT license.',
+      lead: 'One button. Save a chat as a clean file.',
+      download: 'Download',
+      install: 'Install in 3 simple steps',
+      steps: [
+        [{ text: 'Unzip the downloaded file.' }],
+        [
+          { text: 'Open ' },
+          { text: 'chrome://extensions', mark: 'code' as const },
+          { text: ' and turn on ' },
+          { text: 'Developer mode', mark: 'strong' as const },
+          { text: ' (top right).' },
+        ],
+        [
+          { text: 'Click "' },
+          { text: 'Load unpacked', mark: 'strong' as const },
+          { text: '" and choose the unzipped folder.' },
+        ],
+      ],
+      after: 'After this, an Export button appears on ChatGPT, Claude, Gemini, and Grok chats.',
+      video: 'Short screencast coming soon',
+      does: 'What it does',
+      summary: 'It exports ChatGPT, Claude, Gemini, and Grok chats, including Grok Bots (grok.com/bot/...), to clean Markdown. It runs locally in your browser, and it is free under the MIT license.',
+      source: 'Source on GitHub',
+      imageAlt: 'Illustration of AI MD Exporter: ChatGPT, Claude, Gemini, and Grok chats become Markdown files through one Export button. A badge says 100% local.',
+      homeTail: 'saves a chat as a clean file, with one button.',
+    },
   },
   uk: {
     home: 'Головна', notes: 'Польові нотатки', now: 'Зараз', skip: 'До вмісту',
@@ -77,5 +118,34 @@ export const copy = {
       'Якщо ви напишете на hello@sasha-kunitsyn.com, я бачу лише ваш лист і використовую його тільки для відповіді.',
       'Є запитання? Пишіть на hello@sasha-kunitsyn.com.',
     ],
+    tool: {
+      title: `AI MD Exporter v${exporter.version} — Sasha Kunitsyn`,
+      description: 'Безкоштовне розширення для Chrome. Одна кнопка зберігає чати ChatGPT, Claude, Gemini та Grok як чистий Markdown. Працює у браузері. Ліцензія MIT.',
+      lead: 'Одна кнопка. Збережіть чат у чистий файл.',
+      download: 'Завантажити',
+      install: 'Встановіть за 3 прості кроки',
+      steps: [
+        [{ text: 'Розпакуйте завантажений файл.' }],
+        [
+          { text: 'Відкрийте ' },
+          { text: 'chrome://extensions', mark: 'code' as const },
+          { text: ' і увімкніть ' },
+          { text: 'режим розробника', mark: 'strong' as const },
+          { text: ' (праворуч угорі).' },
+        ],
+        [
+          { text: 'Натисніть «' },
+          { text: 'Завантажити розпаковане', mark: 'strong' as const },
+          { text: '» і виберіть розпаковану папку.' },
+        ],
+      ],
+      after: 'Після цього на чатах ChatGPT, Claude, Gemini та Grok з’явиться кнопка Export.',
+      video: 'Коротке відео з’явиться незабаром',
+      does: 'Що це робить',
+      summary: 'Зберігає чати ChatGPT, Claude, Gemini та Grok, зокрема Grok Bots (grok.com/bot/...), як чистий Markdown. Працює локально у вашому браузері, безкоштовно, ліцензія MIT.',
+      source: 'Вихідний код на GitHub',
+      imageAlt: 'Ілюстрація AI MD Exporter: чати ChatGPT, Claude, Gemini та Grok стають Markdown-файлами через одну кнопку Export. Позначка «100% локально».',
+      homeTail: 'зберігає чат у чистий файл однією кнопкою.',
+    },
   },
 };

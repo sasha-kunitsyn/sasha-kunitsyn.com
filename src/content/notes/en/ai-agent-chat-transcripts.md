@@ -12,7 +12,7 @@ When I return to a project the next evening, I want to pick up where I left off.
 
 ## From a chat to a Markdown file
 
-I use ScribeMD, one of my AI agents, with a Chrome extension called **[AI MD Exporter v2.3.0](https://github.com/sasha-kunitsyn/ai-md-exporter)**. The source is public, in English, under the MIT license. Version 2.3.0 adds support for Grok Bots (`grok.com/bot/...`). Here’s the path a conversation takes.
+I use ScribeMD, one of my AI agents, with a Chrome extension called **[AI MD Exporter v2.3.0](/tools/ai-md-exporter/)**. The [source](https://github.com/sasha-kunitsyn/ai-md-exporter) is public, in English, under the MIT license. Version 2.3.0 adds support for Grok Bots (`grok.com/bot/...`). Here’s the path a conversation takes.
 
 1. ScribeMD uses the extension to export a long working conversation from `grok.com`.
 2. The extension turns the full exchange into a clean Markdown file. In my setup, one chat is about **97–105 KB**.
