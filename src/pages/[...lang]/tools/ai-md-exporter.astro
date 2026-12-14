@@ -33,9 +33,12 @@ const t = copy[lang].tool;
         ))}
       </ol>
       <p>{t.after}</p>
-      <div class="screencast">
-        <p>{t.video}</p>
-      </div>
+      <figure class="install-guide">
+        <video autoplay muted loop playsinline preload="metadata" poster={exporter.poster} width={exporter.videoWidth} height={exporter.videoHeight} aria-label={t.videoAlt}>
+          <source src={exporter.video} type="video/mp4" />
+        </video>
+        <figcaption class="visually-hidden">{t.videoAlt}</figcaption>
+      </figure>
       <h2>{t.does}</h2>
       <p>{t.summary}</p>
       <p class="source"><a href={exporter.repoUrl}>{t.source}</a></p>

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 
 const origin = 'https://sasha-kunitsyn.com';
@@ -66,8 +67,9 @@ const toolCopy = {
     unzip: 'Unzip the downloaded file.',
     mode: 'Developer mode',
     unpacked: 'Load unpacked',
-    after: 'After this, an Export button appears on ChatGPT, Claude, Gemini, and Grok chats.',
-    video: 'Short screencast coming soon',
+    after: 'Then: make sure the extension is turned on. Open any chat or bot in ChatGPT, Claude, Gemini, or Grok, refresh the page, and the Export button appears. One click saves the whole chat as a clean .md file.',
+    videoName: 'Animated step-by-step guide to installing AI MD Exporter',
+    videoAlt: 'Animated step-by-step guide to installing AI MD Exporter: click Download, unzip the file, open chrome://extensions, turn on Developer mode, click Load unpacked, then export a chat to .md with one click.',
     summary: 'It exports ChatGPT, Claude, Gemini, and Grok chats, including Grok Bots (grok.com/bot/...), to clean Markdown. It runs locally in your browser, and it is free under the MIT license.',
     source: 'Source on GitHub',
     alt: 'Illustration of AI MD Exporter: ChatGPT, Claude, Gemini, and Grok chats become Markdown files through one Export button. A badge says 100% local.',
@@ -79,8 +81,9 @@ const toolCopy = {
     unzip: 'Розпакуйте завантажений файл.',
     mode: 'режим розробника',
     unpacked: 'Завантажити розпаковане',
-    after: 'Після цього на чатах ChatGPT, Claude, Gemini та Grok з’явиться кнопка Export.',
-    video: 'Коротке відео з’явиться незабаром',
+    after: 'Далі: переконайтеся, що розширення увімкнене. Відкрийте будь-який чат або бота в ChatGPT, Claude, Gemini чи Grok, оновіть сторінку, і з’явиться кнопка Export. Один клік, і весь чат збережено як чистий .md-файл.',
+    videoName: 'Анімована покрокова інструкція встановлення AI MD Exporter',
+    videoAlt: 'Анімована покрокова інструкція встановлення AI MD Exporter: натиснути Download, розпакувати файл, відкрити chrome://extensions, увімкнути Developer mode, натиснути Load unpacked і експортувати чат у .md одним кліком.',
     summary: 'Зберігає чати ChatGPT, Claude, Gemini та Grok, зокрема Grok Bots (grok.com/bot/...), як чистий Markdown. Працює локально у вашому браузері, безкоштовно, ліцензія MIT.',
     source: 'Вихідний код на GitHub',
     alt: 'Ілюстрація AI MD Exporter: чати ChatGPT, Claude, Gemini та Grok стають Markdown-файлами через одну кнопку Export. Позначка «100% локально».',
@@ -260,10 +263,39 @@ for (const file of files) {
     includes(html, 'property="og:title" content="AI MD Exporter v2.3.0 — Sasha Kunitsyn"', file);
     includes(visible, '>' + copy.download + '<', file);
     includes(visible, 'v2.3.0', file);
-    for (const part of [copy.install, copy.unzip, 'chrome://extensions', copy.mode, copy.unpacked, 'ai-md-exporter-v2.3.0', 'manifest.json', copy.after, copy.video, copy.summary, copy.source, copy.alt]) {
+    for (const part of [copy.install, copy.unzip, 'chrome://extensions', copy.mode, copy.unpacked, 'ai-md-exporter-v2.3.0', 'manifest.json', copy.after, copy.videoAlt, copy.summary, copy.source, copy.alt]) {
       includes(visible, part, file);
     }
-    assert.ok(!/<iframe|youtube|vimeo|<video/i.test(html), file + ' embeds a video');
+    assert.ok(!html.includes('screencast') && !html.includes('Short screencast coming soon'), file + ' still has the screencast placeholder');
+    assert.ok(!visible.includes('After this, an Export button appears') && !visible.includes('Після цього на чатах'), file + ' still has the old follow-up line');
+    assert.ok(!/<iframe|youtube|vimeo/i.test(html), file + ' third-party embed');
+    const video = html.match(/<video\b([^>]*)>/);
+    assert.ok(video, file + ' missing video');
+    assert.equal(html.match(/<video\b/g).length, 1, file + ' video count');
+    const attrs = video[1];
+    for (const flag of ['autoplay', 'muted', 'loop', 'playsinline']) {
+      assert.match(attrs, new RegExp('(?:^|\\s)' + flag + '(?:\\s|=|$)'), file + ' video missing ' + flag);
+    }
+    for (const attr of [
+      'preload="metadata"',
+      'poster="/images/ai-md-exporter-install-guide-poster.webp"',
+      'width="1000"',
+      'height="1126"',
+      'aria-label="' + copy.videoAlt + '"',
+    ]) includes(attrs, attr, file);
+    assert.ok(!/(?:^|\s)controls(?:\s|=|$)/.test(attrs), file + ' video shows controls');
+    assert.equal(html.match(/<source\b/g).length, 1, file + ' source count');
+    includes(html, '<source src="/videos/ai-md-exporter-install-guide.mp4" type="video/mp4"', file);
+    includes(html, '<figcaption class="visually-hidden">' + copy.videoAlt + '</figcaption>', file);
+    const clip = one('VideoObject');
+    assert.equal(clip.name, copy.videoName);
+    assert.equal(clip.description, copy.videoAlt);
+    assert.equal(clip.contentUrl, origin + '/videos/ai-md-exporter-install-guide.mp4');
+    assert.equal(clip.thumbnailUrl, origin + '/images/ai-md-exporter-install-guide-poster.webp');
+    assert.equal(clip.uploadDate, '2026-12-14');
+    assert.equal(clip.duration, 'PT19S');
+    assert.equal(clip['@id'], url + '#install-guide');
+    assert.deepEqual(primary.video, { '@id': clip['@id'] });
     if (lang === 'en') {
       const main = html.match(/<main\b[^>]*>[\s\S]*<\/main>/)[0];
       assert.doesNotMatch(main, /\p{Script=Cyrillic}/u, file + ' main has Cyrillic');
@@ -279,7 +311,16 @@ for (const file of files) {
     }
   } else {
     assert.equal(ofType('SoftwareApplication').length, 0, file + ' unexpected SoftwareApplication');
+    assert.equal(ofType('VideoObject').length, 0, file + ' unexpected VideoObject');
   }
 }
 assert.ok(statSync('dist/images/quiet-builder.jpg').size > 0);
+const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex');
+const guide = 'dist/videos/ai-md-exporter-install-guide.mp4';
+const poster = 'dist/images/ai-md-exporter-install-guide-poster.webp';
+assert.equal(statSync(guide).size, 1014863, 'install guide video size');
+assert.equal(sha256(guide), '6410be1b72910dae0f405d6e24d573db841359b4cbe31f901c03b1150af07d23');
+assert.equal(statSync(poster).size, 62412, 'install guide poster size');
+assert.equal(sha256(poster), 'feb16fb7cbd773dc298fef75f822acd8b3e53709f7f56fbc4196739e4ab56207');
+assert.ok(!readFileSync('src/styles/global.css', 'utf8').includes('screencast'), 'unused screencast CSS');
 console.log('Verified ' + files.length + ' pages, internal links, metadata, JSON-LD, sitemap, robots.txt and llms.txt.');
