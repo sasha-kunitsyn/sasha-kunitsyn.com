@@ -56,7 +56,8 @@ const siteSource = readFileSync('src/lib/site.ts', 'utf8');
 const downloadUrl = siteSource.match(/downloadUrl: '([^']+)'/)?.[1];
 assert.ok(downloadUrl, 'downloadUrl missing from src/lib/site.ts');
 assert.equal(siteSource.split(downloadUrl).length, 2, 'download URL should be defined once');
-assert.ok(downloadUrl.startsWith('https://github.com/sasha-kunitsyn/ai-md-exporter/'), downloadUrl);
+assert.equal(downloadUrl, 'https://github.com/sasha-kunitsyn/ai-md-exporter/releases/download/v2.3.0/ai-md-exporter-v2.3.0.zip');
+assert.ok(!siteSource.includes('archive/refs/heads/main.zip'), 'old branch ZIP still referenced');
 const toolCopy = {
   en: {
     description: 'A free Chrome extension. One button saves ChatGPT, Claude, Gemini, and Grok chats as clean Markdown. It runs in your browser. MIT license.',
@@ -251,6 +252,7 @@ for (const file of files) {
     assert.deepEqual(primary.mainEntity, { '@id': software['@id'] });
     assert.equal(ofType('BreadcrumbList').length, 0);
     includes(html, 'href="' + downloadUrl + '"', file);
+    assert.ok(!html.includes('archive/refs/heads/main.zip'), file + ' still links the branch ZIP');
     includes(html, 'href="https://github.com/sasha-kunitsyn/ai-md-exporter"', file);
     includes(html, 'src="/images/ai-md-exporter-markdown-export.webp"', file);
     includes(html, 'name="description" content="' + copy.description + '"', file);
@@ -258,7 +260,7 @@ for (const file of files) {
     includes(html, 'property="og:title" content="AI MD Exporter v2.3.0 — Sasha Kunitsyn"', file);
     includes(visible, '>' + copy.download + '<', file);
     includes(visible, 'v2.3.0', file);
-    for (const part of [copy.install, copy.unzip, 'chrome://extensions', copy.mode, copy.unpacked, copy.after, copy.video, copy.summary, copy.source, copy.alt]) {
+    for (const part of [copy.install, copy.unzip, 'chrome://extensions', copy.mode, copy.unpacked, 'ai-md-exporter-v2.3.0', 'manifest.json', copy.after, copy.video, copy.summary, copy.source, copy.alt]) {
       includes(visible, part, file);
     }
     assert.ok(!/<iframe|youtube|vimeo|<video/i.test(html), file + ' embeds a video');

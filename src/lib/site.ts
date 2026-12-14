@@ -14,12 +14,12 @@ export const languagePaths = () => locales.map(lang => ({
 }));
 export const pathFor = (lang: Lang, path = '') => (lang === 'uk' ? '/uk/' : '/') + path;
 
-/** Chrome extension download. Change downloadUrl when a GitHub Release asset exists. */
+/** Release ZIP linked from the Download button. */
 export const exporter = {
   name: 'AI MD Exporter',
   version: '2.3.0',
   path: 'tools/ai-md-exporter/',
-  downloadUrl: 'https://github.com/sasha-kunitsyn/ai-md-exporter/archive/refs/heads/main.zip',
+  downloadUrl: 'https://github.com/sasha-kunitsyn/ai-md-exporter/releases/download/v2.3.0/ai-md-exporter-v2.3.0.zip',
   repoUrl: 'https://github.com/sasha-kunitsyn/ai-md-exporter',
   image: '/images/ai-md-exporter-markdown-export.webp',
   imageWidth: 1672,
@@ -75,7 +75,11 @@ export const copy = {
         [
           { text: 'Click "' },
           { text: 'Load unpacked', mark: 'strong' as const },
-          { text: '" and choose the unzipped folder.' },
+          { text: '" and choose the folder ' },
+          { text: 'ai-md-exporter-v2.3.0', mark: 'code' as const },
+          { text: '. ' },
+          { text: 'manifest.json', mark: 'code' as const },
+          { text: ' is in that folder.' },
         ],
       ],
       after: 'After this, an Export button appears on ChatGPT, Claude, Gemini, and Grok chats.',
@@ -136,7 +140,11 @@ export const copy = {
         [
           { text: 'Натисніть «' },
           { text: 'Завантажити розпаковане', mark: 'strong' as const },
-          { text: '» і виберіть розпаковану папку.' },
+          { text: '» і виберіть папку ' },
+          { text: 'ai-md-exporter-v2.3.0', mark: 'code' as const },
+          { text: '. Файл ' },
+          { text: 'manifest.json', mark: 'code' as const },
+          { text: ' лежить у цій папці.' },
         ],
       ],
       after: 'Після цього на чатах ChatGPT, Claude, Gemini та Grok з’явиться кнопка Export.',
