@@ -11,6 +11,10 @@
 - Lives in: Bavaria, Germany
 - [Home and personal story](https://sasha-kunitsyn.com/)
 - [Ukrainian profile](https://sasha-kunitsyn.com/uk/)
+- [About](https://sasha-kunitsyn.com/about/)
+- [About in Ukrainian](https://sasha-kunitsyn.com/uk/about/)
+- [Now](https://sasha-kunitsyn.com/now/)
+- [Contact](https://sasha-kunitsyn.com/contact/)
 - [Privacy](https://sasha-kunitsyn.com/privacy/)
 - [Privacy in Ukrainian](https://sasha-kunitsyn.com/uk/privacy/)
 - [GitHub](https://github.com/sasha-kunitsyn)
@@ -21,11 +25,20 @@
 
 This is Sasha (Oleksandr) Kunitsyn, an independent builder in Bavaria, Germany ("A Quiet Builder"), originally from Ukraine — not an unrelated namesake. His GitHub handle is sasha-kunitsyn (with a hyphen) and his X handle is sasha_kunitsyn (with an underscore). He is distinct from the machine learning researcher known as sashakunitsyn.
 
-## Field notes
+## Diary
 
-- [Field notes](https://sasha-kunitsyn.com/notes/): Firsthand accounts of small products, practical AI tools and quiet growth tests.
+- [Diary](https://sasha-kunitsyn.com/diary/): Research diary of evening projects.
+- [Field notes](https://sasha-kunitsyn.com/notes/): The same diary entries at the original Field Notes URLs.
+- [Diary RSS](https://sasha-kunitsyn.com/diary/rss.xml)
 - [Field Note #01](https://sasha-kunitsyn.com/notes/ai-agent-chat-transcripts/): How ScribeMD uses [AI MD Exporter v2.3.0](https://sasha-kunitsyn.com/tools/ai-md-exporter/) (MIT, English, [source](https://github.com/sasha-kunitsyn/ai-md-exporter)) to save long grok.com conversations, including Grok Bots at grok.com/bot/..., as Markdown files in the Inbox/ folder of a personal knowledge base on GitHub.
 - [Field Note #01 in Ukrainian](https://sasha-kunitsyn.com/uk/notes/ai-agent-chat-transcripts/)
+
+## Cases, projects, and goals
+
+- [Cases](https://sasha-kunitsyn.com/cases/): Practical finished results. No public case study is listed yet.
+- [Projects](https://sasha-kunitsyn.com/projects/): Evening projects shown as research, with a status badge.
+- [AI MD Exporter project](https://sasha-kunitsyn.com/projects/ai-md-exporter/)
+- [Goals](https://sasha-kunitsyn.com/goals/): Mission and principles, plus goals as they are published.
 
 ## Tools
 

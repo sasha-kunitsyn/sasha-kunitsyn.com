@@ -1,18 +1,23 @@
 ---
-import { copy, languagePaths, identity, type Lang } from '../../../lib/site';
-import { listNotes } from '../../../lib/notes';
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { listDiary } from '../../../lib/content';
 import Page from '../../../layouts/Page.astro';
 import NoteCard from '../../../components/NoteCard.astro';
+
 export const getStaticPaths = languagePaths;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const notes = await listNotes(lang);
+const notes = await listDiary(lang, true);
 const t = copy[lang];
 ---
-<Page {lang} kind="list" {notes} title={t.notes + ' — ' + identity.name} description={t.intro}>
-  <div class="reading">
+<Page {lang} kind="list" notes={notes.filter(note => !note.data.draft)} title={t.notes + ' — ' + identity.name} description={t.intro}>
+  <div class="page-hero">
+    <p class="kicker">{t.diary}</p>
     <h1>{t.notes}</h1>
-    <p class="lead">{t.intro}</p>
+    <p>{t.intro}</p>
+    <p><a href={pathFor(lang, 'diary/')}>{t.diary}</a></p>
+  </div>
+  <div class="reading">
     <div class="cards">
       {notes.map(note => <NoteCard {lang} {note} heading="h2" />)}
     </div>

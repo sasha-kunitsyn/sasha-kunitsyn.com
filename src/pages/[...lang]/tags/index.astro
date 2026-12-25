@@ -1,0 +1,23 @@
+---
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { allTags } from '../../../lib/content';
+import Page from '../../../layouts/Page.astro';
+
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const tags = await allTags(lang);
+---
+<Page {lang} kind="page" path="tags/" title={t.tags + ' — ' + identity.name} description={t.tagLead}>
+  <div class="page-hero">
+    <p class="kicker">{t.tags}</p>
+    <h1>{t.tags}</h1>
+    <p>{t.tagLead}</p>
+  </div>
+  <div class="reading">
+    <ul class="tags">
+      {tags.map(tag => <li><a href={pathFor(lang, 'tags/' + tag + '/')}>{tag}</a></li>)}
+    </ul>
+  </div>
+</Page>

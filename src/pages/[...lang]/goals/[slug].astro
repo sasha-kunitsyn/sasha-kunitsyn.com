@@ -1,0 +1,43 @@
+---
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { listCases, listDiary, listGoals, listProjects, relatedBySlug, slugOf, type GoalEntry } from '../../../lib/content';
+import { render } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import Tags from '../../../components/Tags.astro';
+import Related from '../../../components/Related.astro';
+import DraftBanner from '../../../components/DraftBanner.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const { props, params } of languagePaths()) {
+    for (const entry of await listGoals(props.lang, true)) {
+      paths.push({ params: { ...params, slug: slugOf(entry) }, props: { ...props, entry } });
+    }
+  }
+  return paths;
+}
+interface Props { lang: Lang; entry: GoalEntry }
+const { lang, entry } = Astro.props;
+const t = copy[lang];
+const { Content } = await render(entry);
+const related = [
+  ...(await relatedBySlug(await listProjects(lang, true), entry.data.relatedProjects)).map(item => ({ href: pathFor(lang, 'projects/' + slugOf(item) + '/'), title: item.data.title, kind: t.projects })),
+  ...(await relatedBySlug(await listDiary(lang, true), entry.data.relatedDiary)).map(item => ({ href: pathFor(lang, 'notes/' + slugOf(item) + '/'), title: item.data.title, kind: t.diary })),
+  ...(await relatedBySlug(await listCases(lang, true), entry.data.relatedCases)).map(item => ({ href: pathFor(lang, 'cases/' + slugOf(item) + '/'), title: item.data.title, kind: t.cases })),
+];
+---
+<Page {lang} kind="page" path={'goals/' + slugOf(entry) + '/'} draft={entry.data.draft} title={entry.data.title + ' — ' + identity.name} description={entry.data.description}>
+  <article class="reading" style="padding-top: clamp(36px, 5vw, 64px)">
+    <DraftBanner {lang} draft={entry.data.draft} />
+    <p class="kicker">{t.goals}</p>
+    <h1>{entry.data.title}</h1>
+    <p class="badge-row">
+      <StatusBadge label={t.statusLabel} value={t.statusNames[entry.data.status]} />
+      <span class="badge">{t.progressLabel}: {entry.data.progress}</span>
+    </p>
+    <Tags {lang} tags={entry.data.tags} />
+    <div class="prose"><Content /></div>
+    <Related {lang} items={related} />
+  </article>
+</Page>

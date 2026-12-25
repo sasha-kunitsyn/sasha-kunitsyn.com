@@ -4,6 +4,11 @@ title: "How my AI agent saves chat transcripts to GitHub"
 description: "ScribeMD turns long conversations on grok.com, including Grok Bots, into clean Markdown files and saves them directly to my GitHub inbox."
 published: "2026-12-13"
 updated: "2026-12-13"
+tags: ["ai-agents", "markdown", "github"]
+problem: "When I return to a project the next evening, a short summary is not always enough. Sometimes I need the exchange that led to a decision."
+changed: "ScribeMD now saves the full conversation as a Markdown file in the Inbox/ folder of my personal knowledge base on GitHub."
+how: "ScribeMD uses AI MD Exporter to export a long grok.com conversation, including Grok Bots, then saves the file to GitHub."
+relatedProjects: ["ai-md-exporter"]
 ---
 
 When I return to a project the next evening, I want to pick up where I left off. A short summary can tell me what I decided. Sometimes what I need is the exchange that led to that decision.

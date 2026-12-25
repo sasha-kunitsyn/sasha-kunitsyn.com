@@ -1,14 +1,17 @@
 ---
-import { pathFor, type Lang } from '../lib/site';
+import { copy, pathFor, type Lang } from '../lib/site';
 import { slugOf, type Note } from '../lib/notes';
 import NoteMeta from './NoteMeta.astro';
 import Icon from './Icon.astro';
+import DraftBanner from './DraftBanner.astro';
 interface Props { lang: Lang; note: Note; heading: 'h2' | 'h3' }
 const { lang, note, heading: Heading } = Astro.props;
 ---
 <a class="card" href={pathFor(lang, 'notes/' + slugOf(note) + '/')}>
+  <DraftBanner {lang} draft={note.data.draft} />
   <NoteMeta {lang} {note} />
   <Heading>{note.data.title}</Heading>
   <p>{note.data.description}</p>
+  {note.data.draft && <p class="kicker">{copy[lang].draft}</p>}
   <Icon name="right" size={22} />
 </a>

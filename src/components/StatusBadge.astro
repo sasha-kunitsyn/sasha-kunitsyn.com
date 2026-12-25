@@ -1,0 +1,5 @@
+---
+interface Props { label: string; value: string }
+const { label, value } = Astro.props;
+---
+<span class="badge" data-status={value}>{label}: {value}</span>

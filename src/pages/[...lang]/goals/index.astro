@@ -1,0 +1,53 @@
+---
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { listGoals, slugOf } from '../../../lib/content';
+import Page from '../../../layouts/Page.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import DraftBanner from '../../../components/DraftBanner.astro';
+
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const published = await listGoals(lang);
+const drafts = (await listGoals(lang, true)).filter(entry => entry.data.draft);
+---
+<Page {lang} kind="page" path="goals/" title={t.goalsTitle + ' — ' + identity.name} description={t.goalsLead}>
+  <div class="page-hero">
+    <p class="kicker">{t.goals}</p>
+    <h1>{t.goalsTitle}</h1>
+    <p>{t.goalsLead}</p>
+  </div>
+  <div class="reading">
+    <section class="template">
+      <h2>{t.missionTitle}</h2>
+      <p>{t.mission}</p>
+      <h2>{t.principlesTitle}</h2>
+      <ul>{t.principles.map(item => <li>{item}</li>)}</ul>
+    </section>
+    {published.length === 0 && <div class="empty"><p>{t.noPublished}</p></div>}
+    <div class="cards">
+      {published.map(entry => (
+        <a class="card" href={pathFor(lang, 'goals/' + slugOf(entry) + '/')}>
+          <StatusBadge label={t.statusLabel} value={t.statusNames[entry.data.status]} />
+          <h2>{entry.data.title}</h2>
+          <p>{entry.data.progress}</p>
+        </a>
+      ))}
+    </div>
+    {drafts.length > 0 && (
+      <>
+        <h2>{t.drafts}</h2>
+        <div class="cards">
+          {drafts.map(entry => (
+            <a class="card" href={pathFor(lang, 'goals/' + slugOf(entry) + '/')}>
+              <DraftBanner {lang} draft />
+              <h2>{entry.data.title}</h2>
+              <p>{entry.data.progress}</p>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</Page>

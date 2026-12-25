@@ -1,0 +1,6 @@
+---
+import { copy, type Lang } from '../lib/site';
+interface Props { lang: Lang; draft?: boolean }
+const { lang, draft } = Astro.props;
+---
+{draft && <p class="draft-banner">{copy[lang].draftBanner}</p>}
