@@ -81,11 +81,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   color: var(--muted);
   view-transition-name: site-header;
 }
-.mark { margin-right: auto }
+.mark { display: flex; align-items: center; margin-right: auto; gap: 10px; color: var(--ink); font-weight: 650 }
+.mark-name { white-space: nowrap; font-size: .92rem }
+.mark-name { display: none }
 .avatar { object-fit: cover; border-radius: 50%; border: 1px solid var(--gold) }
+.app-bar { display: none }
 .primary-nav { gap: clamp(14px, 2vw, 28px) }
-.primary-nav a, .languages a, .menu nav a { min-height: 44px; position: relative }
-.primary-nav a[aria-current], .menu nav a[aria-current] { color: var(--ink) }
+.primary-nav a, .languages a { min-height: 44px; position: relative }
+.primary-nav a[aria-current] { color: var(--ink) }
 .primary-nav a[aria-current]::after {
   content: '';
   position: absolute;
@@ -95,7 +98,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   background: var(--gold);
 }
 .header-tools { gap: 12px }
-.theme-toggle, .menu summary {
+.theme-toggle {
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--ink);
@@ -112,22 +115,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .languages [aria-current] { color: var(--gold) }
 .languages a { justify-content: center; min-width: 44px }
 .languages span { color: color-mix(in srgb, var(--muted) 70%, transparent) }
-.menu { display: none; position: relative }
-.menu summary { list-style: none }
-.menu summary::-webkit-details-marker { display: none }
-.menu nav {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  min-width: 180px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--bg-elev);
-  box-shadow: var(--shadow);
-  flex-direction: column;
-  align-items: stretch;
-}
 .hero {
   position: relative;
   isolation: isolate;
@@ -442,14 +429,48 @@ footer a { gap: 6px; min-height: 44px }
   .span-7, .span-6, .span-5, .span-4, .span-8 { grid-column: span 12 }
 }
 @media (max-width: 860px) {
-  .primary-nav { display: none }
-  .menu { display: block }
-  .site-header { height: 74px }
   .hero { min-height: 0; padding: 28px 20px 24px; border-radius: 22px }
   .hero-art { position: relative; height: 220px; border-radius: 16px; margin-bottom: 18px; z-index: 0 }
   .hero { display: flex; flex-direction: column }
   .hero::after { display: none }
   .intro { width: 100% }
+}
+@media (max-width: 767px) {
+  .primary-nav { display: none }
+  .mark-name { display: inline }
+  .site-header { height: 68px; gap: 8px }
+  .header-tools { gap: 8px }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) }
+  .app-bar {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 6;
+    justify-content: space-around;
+    align-items: stretch;
+    min-height: calc(60px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 4px env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(16px);
+    view-transition-name: app-bar;
+  }
+  .app-bar a {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-width: 44px;
+    min-height: 48px;
+    padding: 4px 2px;
+    color: var(--muted);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    text-align: center;
+  }
+  .app-bar a[aria-current] { color: var(--gold-2) }
+  .app-bar a:focus-visible { outline-offset: 1px }
 }
 @media (max-width: 560px) {
   .shell { width: min(92%, 560px) }

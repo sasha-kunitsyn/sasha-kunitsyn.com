@@ -115,13 +115,20 @@ const nav = [
   { href: pathFor(lang, 'goals/'), label: t.goals, current: section === 'goals' },
   { href: pathFor(lang, 'about/'), label: t.about, current: section === 'about' },
 ];
+const tabs = [
+  { href: home, label: t.home, icon: 'home' as const, current: kind === 'home' },
+  { href: pathFor(lang, 'diary/'), label: t.diary, icon: 'diary' as const, current: ['diary', 'notes'].includes(section) || props.kind === 'article' || props.kind === 'list' },
+  { href: pathFor(lang, 'projects/'), label: t.projects, icon: 'projects' as const, current: section === 'projects' || path === exporter.path },
+  { href: pathFor(lang, 'cases/'), label: t.cases, icon: 'cases' as const, current: section === 'cases' },
+  { href: pathFor(lang, 'about/'), label: t.about, icon: 'person' as const, current: section === 'about' },
+];
 const hideFromIndex = isError || draft;
 ---
 <!doctype html>
 <html lang={lang} id="top">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={identity.name} />
@@ -174,6 +181,7 @@ const hideFromIndex = isError || draft;
       <a class="mark" href={home} aria-label={identity.name + ' · ' + t.home}>
         {hasAvatar ? <img class="avatar" height="48" width="48" alt={identity.name} src={avatar} />
           : <img height="42" width="58" alt="" src="/images/sk.svg" />}
+        <span class="mark-name">{identity.name}</span>
       </a>
       <nav class="primary-nav" aria-label={lang === 'uk' ? 'Навігація' : 'Navigation'}>
         {nav.map(item => (
@@ -190,20 +198,13 @@ const hideFromIndex = isError || draft;
           <span aria-hidden="true">/</span>
           <a lang="uk" href={pathFor('uk', path)} aria-label="UA — Українська" aria-current={!isError && lang === 'uk' ? 'page' : undefined}>UA</a>
         </div>
-        <details class="menu">
-          <summary aria-label={t.menu}><Icon name="menu" size={20} /></summary>
-          <nav aria-label={t.menu}>
-            {nav.map(item => (
-              <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
-            ))}
-          </nav>
-        </details>
       </div>
     </header>
     <main id="content" class="shell"><slot /></main>
     <footer class="shell">
       <span>© {new Date().getUTCFullYear()} {identity.name}</span>
       <nav aria-label={lang === 'uk' ? 'Підвал' : 'Footer'}>
+        <a href={pathFor(lang, 'goals/')}>{t.goals}</a>
         <a href={pathFor(lang, 'now/')}>{t.now}</a>
         <a href={pathFor(lang, 'contact/')}>{t.contact}</a>
         <a href={pathFor(lang, 'tags/')}>{t.tags}</a>
@@ -213,6 +214,14 @@ const hideFromIndex = isError || draft;
         <a href="#top">{t.top} <Icon name="up" size={15} /></a>
       </nav>
     </footer>
+    <nav class="app-bar" aria-label={lang === 'uk' ? 'Навігація застосунку' : 'App navigation'}>
+      {tabs.map(item => (
+        <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+          <Icon name={item.icon} size={22} />
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </nav>
     <script>
       const root = document.documentElement;
       const themeButton = document.querySelector('[data-theme-toggle]');
