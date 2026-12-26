@@ -39,8 +39,8 @@ for (const collection of ['diary', 'cases', 'projects', 'goals']) {
 }
 const slugs = lang => listMd('diary', lang);
 const publishedDiary = lang => slugs(lang).filter(file => !isDraft('diary', lang, file));
-const detailRoutes = (collection, prefix) => listMd(collection, 'en').map(file => prefix + file.slice(0, -3) + '/');
-const tagRoutes = [...new Set(['en', 'uk'].flatMap(lang => ['diary', 'cases', 'projects', 'goals'].flatMap(collection => listMd(collection, lang).flatMap(file => {
+const detailRoutes = (collection, prefix) => listMd(collection, 'en').filter(file => !isDraft(collection, 'en', file)).map(file => prefix + file.slice(0, -3) + '/');
+const tagRoutes = [...new Set(['en', 'uk'].flatMap(lang => ['diary', 'cases', 'projects', 'goals'].flatMap(collection => listMd(collection, lang).filter(file => !isDraft(collection, lang, file)).flatMap(file => {
   const source = readFileSync('src/content/' + collection + '/' + lang + '/' + file, 'utf8');
   const line = source.match(/^tags:\s*\[(.*)\]/m)?.[1] ?? '';
   return [...line.matchAll(/"([^"]+)"/g)].map(match => match[1]);
@@ -150,7 +150,7 @@ for (const file of files) {
     includes(html, 'noindex', file);
     continue;
   }
-  const draftPage = /draft-case|draft-goal|draft-entry|tags\/draft\//.test(file);
+  assert.ok(!/draft-case|draft-goal|draft-entry|tags\/draft\/|Drafts to fill in|Чернетки для заповнення|Draft placeholder|Чернетка-заготовка/.test(file + html), file + ' renders a draft placeholder');
   for (const tag of [
     '<html lang="' + lang + '"', '<link rel="canonical" href="' + url + '"',
     'property="og:url" content="' + url + '"', 'name="twitter:card" content="summary_large_image"',
@@ -179,23 +179,16 @@ for (const file of files) {
     includes(html, 'noindex', file);
     continue;
   }
-  if (draftPage) {
-    includes(html, 'noindex', file);
-    assert.ok(!sitemap.includes('<loc>' + url + '</loc>'), file + ' draft is in the sitemap');
-  } else {
-    assert.ok(!html.includes('noindex'), file + ' should be indexable');
-    includes(sitemap, '<loc>' + url + '</loc>', file);
-  }
+  assert.ok(!html.includes('noindex'), file + ' should be indexable');
+  includes(sitemap, '<loc>' + url + '</loc>', file);
   for (const code of ['en', 'uk', 'x-default']) {
     const href = origin + (code === 'uk' ? '/uk' : '') + base;
     includes(html, 'hreflang="' + code + '" href="' + href + '"', file);
   }
   const englishHref = origin + base;
-  if (!draftPage) {
-    includes(sitemap, 'hreflang="en" href="' + englishHref + '"', file);
-    includes(sitemap, 'hreflang="uk" href="' + origin + (base === '/' ? '/uk/' : '/uk' + base) + '"', file);
-    includes(sitemap, 'hreflang="x-default" href="' + englishHref + '"', file);
-  }
+  includes(sitemap, 'hreflang="en" href="' + englishHref + '"', file);
+  includes(sitemap, 'hreflang="uk" href="' + origin + (base === '/' ? '/uk/' : '/uk' + base) + '"', file);
+  includes(sitemap, 'hreflang="x-default" href="' + englishHref + '"', file);
   if (path === '/' || path === '/uk/') {
     includes(html, 'href="' + (lang === 'uk' ? '/uk' : '') + '/tools/ai-md-exporter/"', file);
   }

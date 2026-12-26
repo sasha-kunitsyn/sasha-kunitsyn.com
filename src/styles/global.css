@@ -250,14 +250,6 @@ h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 640; letter-spacing: 
   background: var(--bg-elev);
 }
 .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 }
-.draft-banner {
-  margin: 12px 0 18px;
-  padding: 12px 14px;
-  border: 1px dashed color-mix(in srgb, var(--gold) 50%, var(--line));
-  border-radius: 14px;
-  color: var(--gold);
-  background: var(--bg-elev);
-}
 .template { display: grid; gap: 18px; margin: 28px 0 }
 .template section { padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-elev) }
 .template h2 { font-size: 1.05rem; letter-spacing: -.02em; margin: 0 0 8px }

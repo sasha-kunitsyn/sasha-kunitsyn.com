@@ -6,7 +6,7 @@ import Page from '../../../layouts/Page.astro';
 export async function getStaticPaths() {
   const paths = [];
   for (const { props, params } of languagePaths()) {
-    for (const tag of await allTags(props.lang, true)) {
+    for (const tag of await allTags(props.lang)) {
       paths.push({ params: { ...params, tag }, props: { ...props, tag } });
     }
   }
@@ -16,14 +16,13 @@ interface Props { lang: Lang; tag: string }
 const { lang, tag } = Astro.props;
 const t = copy[lang];
 const items = [
-  ...(await listDiary(lang, true)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'notes/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.diary })),
-  ...(await listCases(lang, true)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'cases/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.cases })),
-  ...(await listProjects(lang, true)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'projects/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.projects })),
-  ...(await listGoals(lang, true)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'goals/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.goals })),
+  ...(await listDiary(lang)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'notes/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.diary })),
+  ...(await listCases(lang)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'cases/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.cases })),
+  ...(await listProjects(lang)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'projects/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.projects })),
+  ...(await listGoals(lang)).filter(entry => entry.data.tags.includes(tag)).map(entry => ({ href: pathFor(lang, 'goals/' + slugOf(entry) + '/'), title: entry.data.title, kind: t.goals })),
 ];
-const draftTag = tag === 'draft';
 ---
-<Page {lang} kind="page" path={'tags/' + tag + '/'} draft={draftTag} title={tag + ' — ' + identity.name} description={t.tagLead}>
+<Page {lang} kind="page" path={'tags/' + tag + '/'} title={tag + ' — ' + identity.name} description={t.tagLead}>
   <div class="page-hero">
     <p class="kicker">{t.tags}</p>
     <h1>{tag}</h1>

@@ -41,7 +41,7 @@ The build writes `dist/`. Verify reads the generated files and checks language p
 
 Ukrainian versions use the same paths under `/uk/`. `/path/` redirects to `/diary/`. `/products/` redirects to `/projects/`. The AI MD Exporter tool page stays at `/tools/ai-md-exporter/`.
 
-Draft entries use `draft: true`. They stay visible on the site with a draft banner so they can be filled in, and they are excluded from the sitemap and RSS. Set `draft: false` when an entry is ready to publish.
+Draft entries use `draft: true`. They stay in the repository so they can be filled in, but they are not rendered on the public site and they are excluded from the sitemap and RSS. Set `draft: false` when an entry is ready to publish.
 
 Keep English and Ukrainian files in pairs with the same slug. Do not invent facts. If a detail is unknown, leave a draft placeholder.
 

@@ -7,10 +7,10 @@ import NoteCard from '../../../components/NoteCard.astro';
 export const getStaticPaths = languagePaths;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const notes = await listDiary(lang, true);
+const notes = await listDiary(lang);
 const t = copy[lang];
 ---
-<Page {lang} kind="list" notes={notes.filter(note => !note.data.draft)} title={t.notes + ' — ' + identity.name} description={t.intro}>
+<Page {lang} kind="list" notes={notes} title={t.notes + ' — ' + identity.name} description={t.intro}>
   <div class="page-hero">
     <p class="kicker">{t.diary}</p>
     <h1>{t.notes}</h1>
