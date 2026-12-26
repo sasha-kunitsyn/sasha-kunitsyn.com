@@ -11,17 +11,14 @@ const t = copy[lang];
 const hasPortrait = existsSync('public/images/sasha.webp') || existsSync('public/images/sasha.jpg');
 ---
 <Page {lang} kind="page" path="about/" title={t.aboutTitle + ' — ' + identity.name} description={t.aboutLead}>
-  <div class="page-hero">
-    <p class="kicker">{t.about}</p>
+  <div class="page-hero about-hero">
+    <h1 class="visually-hidden">{lang === 'uk' ? 'Про Сашу Куніцина' : 'About Sasha Kunitsyn'}</h1>
     {hasPortrait && (
       <picture class="portrait-frame about-portrait">
         {existsSync('public/images/sasha.webp') && <source srcset="/images/sasha.webp" type="image/webp" />}
         <img class="portrait" src="/images/sasha.jpg" width="720" height="900" alt={t.portraitAlt} loading="eager" decoding="async" />
       </picture>
     )}
-    <h1>{t.aboutTitle}</h1>
-    <p>{t.aboutName}</p>
-    <p>{t.aboutLead}</p>
   </div>
   <div class="reading">
     <div class="prose">
