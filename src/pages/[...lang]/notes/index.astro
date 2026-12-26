@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../../lib/site';
 import { listDiary } from '../../../lib/content';
 import Page from '../../../layouts/Page.astro';
 import NoteCard from '../../../components/NoteCard.astro';
@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const notes = await listDiary(lang, true);
 const t = copy[lang];
 ---
-<Page {lang} kind="list" notes={notes.filter(note => !note.data.draft)} title={t.notes + ' — ' + identity.name} description={t.intro}>
+<Page {lang} kind="list" notes={notes.filter(note => !note.data.draft)} title={t.notes + ' — ' + nameFor(lang)} description={t.intro}>
   <div class="page-hero">
     <p class="kicker">{t.diary}</p>
     <h1>{t.notes}</h1>

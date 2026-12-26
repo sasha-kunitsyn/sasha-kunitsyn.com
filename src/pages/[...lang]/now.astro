@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../lib/site';
+import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../lib/site';
 import { listProjects, slugOf } from '../../lib/content';
 import Page from '../../layouts/Page.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const projects = await listProjects(lang);
 ---
-<Page {lang} kind="page" path="now/" title={t.nowTitle + ' — ' + identity.name} description={t.nowLead}>
+<Page {lang} kind="page" path="now/" title={t.nowTitle + ' — ' + nameFor(lang)} description={t.nowLead}>
   <div class="page-hero">
     <p class="kicker">{t.now}</p>
     <h1>{t.nowTitle}</h1>

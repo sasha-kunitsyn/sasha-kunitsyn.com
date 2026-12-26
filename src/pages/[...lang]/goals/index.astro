@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../../lib/site';
 import { listGoals, slugOf } from '../../../lib/content';
 import Page from '../../../layouts/Page.astro';
 import StatusBadge from '../../../components/StatusBadge.astro';
@@ -12,7 +12,7 @@ const t = copy[lang];
 const published = await listGoals(lang);
 const drafts = (await listGoals(lang, true)).filter(entry => entry.data.draft);
 ---
-<Page {lang} kind="page" path="goals/" title={t.goalsTitle + ' — ' + identity.name} description={t.goalsLead}>
+<Page {lang} kind="page" path="goals/" title={t.goalsTitle + ' — ' + nameFor(lang)} description={t.goalsLead}>
   <div class="page-hero">
     <p class="kicker">{t.goals}</p>
     <h1>{t.goalsTitle}</h1>

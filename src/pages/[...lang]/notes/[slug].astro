@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../../lib/site';
 import { listDiary, listProjects, relatedBySlug, slugOf, type DiaryEntry } from '../../../lib/content';
 import { render } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
@@ -24,13 +24,13 @@ const t = copy[lang];
 const { Content } = await render(note);
 const projects = await relatedBySlug(await listProjects(lang, true), note.data.relatedProjects);
 ---
-<Page {lang} kind="article" {note} title={note.data.title + ' — ' + identity.name} description={note.data.description}>
+<Page {lang} kind="article" {note} title={note.data.title + ' — ' + nameFor(lang)} description={note.data.description}>
   <article class="reading" style="padding-top: clamp(36px, 5vw, 64px)">
     <a class="text-link" href={pathFor(lang, 'diary/')}><Icon name="back" />{t.diary}</a>
     <DraftBanner {lang} draft={note.data.draft} />
     <NoteMeta {lang} {note} />
     <h1>{note.data.title}</h1>
-    <p class="byline"><a href={pathFor(lang)}>{identity.name}</a> · {t.location}</p>
+    <p class="byline"><a href={pathFor(lang)}>{nameFor(lang)}</a> · {t.location}</p>
     <Tags {lang} tags={note.data.tags} />
     {(note.data.problem || note.data.changed || note.data.how || note.data.stumbled) && (
       <div class="template">

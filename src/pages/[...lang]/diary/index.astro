@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../../lib/site';
 import { listDiary } from '../../../lib/content';
 import Page from '../../../layouts/Page.astro';
 import NoteCard from '../../../components/NoteCard.astro';
@@ -11,7 +11,7 @@ const t = copy[lang];
 const published = await listDiary(lang);
 const drafts = (await listDiary(lang, true)).filter(entry => entry.data.draft);
 ---
-<Page {lang} kind="page" path="diary/" title={t.diaryTitle + ' — ' + identity.name} description={t.diaryLead}>
+<Page {lang} kind="page" path="diary/" title={t.diaryTitle + ' — ' + nameFor(lang)} description={t.diaryLead}>
   <div class="page-hero">
     <p class="kicker">{t.diary}</p>
     <h1>{t.diaryTitle}</h1>

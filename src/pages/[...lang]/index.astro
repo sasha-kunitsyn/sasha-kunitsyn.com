@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../lib/site';
+import { copy, identity, languagePaths, nameFor, pathFor, type Lang } from '../../lib/site';
 import { listCases, listDiary, listGoals, listProjects, slugOf } from '../../lib/content';
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
@@ -15,7 +15,7 @@ const cases = await listCases(lang);
 const projects = await listProjects(lang);
 const goals = await listGoals(lang);
 const featuredCase = cases.find(entry => entry.data.featured) ?? cases[0];
-const title = identity.name + ' — ' + t.role;
+const title = nameFor(lang) + ' — ' + t.role;
 const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.location + '.';
 ---
 <Page {lang} {title} {description} kind="home">
@@ -23,7 +23,7 @@ const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.lo
     <img class="hero-art" src="/images/alps.webp" srcset="/images/alps-small.webp 800w, /images/alps.webp 1260w" sizes="(max-width: 860px) 92vw, 1120px" width="1260" height="840" alt="" fetchpriority="high" />
     <div class="intro">
       <div class="location"><Icon name="pin" size={17} />{t.location}</div>
-      <h1>{identity.name} <em>— {t.role}</em></h1>
+      <h1>{nameFor(lang)} <em>— {t.role}</em></h1>
       <p>{t.bio}</p>
       <p class="who">{t.story[1]}</p>
       <div class="shift" role="group" aria-label={t.shift}>

@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, type Lang } from '../../lib/site';
+import { copy, identity, languagePaths, type Lang, nameFor } from '../../lib/site';
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
 
@@ -8,7 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
 ---
-<Page {lang} kind="page" path="contact/" title={t.contactTitle + ' — ' + identity.name} description={t.contactLead}>
+<Page {lang} kind="page" path="contact/" title={t.contactTitle + ' — ' + nameFor(lang)} description={t.contactLead}>
   <div class="page-hero">
     <p class="kicker">{t.contact}</p>
     <h1>{t.contactTitle}</h1>

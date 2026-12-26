@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../../lib/site';
 import { allTags, listCases, listDiary, listGoals, listProjects, slugOf } from '../../../lib/content';
 import Page from '../../../layouts/Page.astro';
 
@@ -23,7 +23,7 @@ const items = [
 ];
 const draftTag = tag === 'draft';
 ---
-<Page {lang} kind="page" path={'tags/' + tag + '/'} draft={draftTag} title={tag + ' — ' + identity.name} description={t.tagLead}>
+<Page {lang} kind="page" path={'tags/' + tag + '/'} draft={draftTag} title={tag + ' — ' + nameFor(lang)} description={t.tagLead}>
   <div class="page-hero">
     <p class="kicker">{t.tags}</p>
     <h1>{tag}</h1>

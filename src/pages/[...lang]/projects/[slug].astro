@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../../lib/site';
 import { listCases, listDiary, listGoals, listProjects, relatedBySlug, slugOf, type ProjectEntry } from '../../../lib/content';
 import { render } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
@@ -27,7 +27,7 @@ const related = [
   ...(await relatedBySlug(await listCases(lang, true), entry.data.relatedCases)).map(item => ({ href: pathFor(lang, 'cases/' + slugOf(item) + '/'), title: item.data.title, kind: t.cases })),
 ];
 ---
-<Page {lang} kind="page" path={'projects/' + slugOf(entry) + '/'} draft={entry.data.draft} title={entry.data.title + ' — ' + identity.name} description={entry.data.description}>
+<Page {lang} kind="page" path={'projects/' + slugOf(entry) + '/'} draft={entry.data.draft} title={entry.data.title + ' — ' + nameFor(lang)} description={entry.data.description}>
   <article class="reading" style="padding-top: clamp(36px, 5vw, 64px)">
     <DraftBanner {lang} draft={entry.data.draft} />
     <p class="kicker">{t.projects}</p>
