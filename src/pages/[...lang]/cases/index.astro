@@ -1,0 +1,31 @@
+---
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { listCases, slugOf } from '../../../lib/content';
+import Page from '../../../layouts/Page.astro';
+
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const published = await listCases(lang);
+---
+<Page {lang} kind="page" path="cases/" title={t.casesTitle + ' — ' + identity.name} description={t.casesLead}>
+  <div class="page-hero">
+    <p class="kicker">{t.cases}</p>
+    <h1>{t.casesTitle}</h1>
+    <p>{t.casesLead}</p>
+  </div>
+  <div class="reading">
+    {published.length === 0 && <div class="empty"><p>{t.noPublished}</p></div>}
+    <div class="cards">
+      {published.map(entry => (
+        <a class="card" href={pathFor(lang, 'cases/' + slugOf(entry) + '/')}>
+          <p class="kicker">{t.pain}</p>
+          <h2>{entry.data.title}</h2>
+          <p>{entry.data.pain}</p>
+          <p><strong>{t.outcome}.</strong> {entry.data.outcome}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Page>

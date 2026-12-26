@@ -9,9 +9,12 @@ const { lang } = Astro.props;
 const t = copy[lang].tool;
 ---
 <Page lang={lang} kind="tool" path={exporter.path} title={t.title} description={t.description}>
-  <div class="reading tool">
+  <div class="page-hero">
+    <p class="kicker">{copy[lang].projects}</p>
     <h1>{exporter.name}</h1>
-    <p class="lead">{t.lead}</p>
+    <p>{t.lead}</p>
+  </div>
+  <div class="reading tool">
     <p class="cta">
       <a class="download" href={exporter.downloadUrl}>
         <Icon name="download" size={22} />

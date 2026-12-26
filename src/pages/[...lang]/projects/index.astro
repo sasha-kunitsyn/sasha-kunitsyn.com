@@ -1,0 +1,33 @@
+---
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
+import { listProjects, slugOf } from '../../../lib/content';
+import Page from '../../../layouts/Page.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const published = await listProjects(lang);
+---
+<Page {lang} kind="page" path="projects/" title={t.projectsTitle + ' — ' + identity.name} description={t.projectsLead}>
+  <div class="page-hero">
+    <p class="kicker">{t.projects}</p>
+    <h1>{t.projectsTitle}</h1>
+    <p>{t.projectsLead}</p>
+    <p>{t.formula}</p>
+  </div>
+  <div class="reading">
+    <div class="cards">
+      {published.map(entry => (
+        <a class="card" href={pathFor(lang, 'projects/' + slugOf(entry) + '/')}>
+          <StatusBadge label={t.statusLabel} value={t.statusNames[entry.data.status]} />
+          {entry.data.endState && <StatusBadge label={t.endStateLabel} value={t.endStateNames[entry.data.endState]} />}
+          <h2>{entry.data.title}</h2>
+          {entry.data.question && <p><strong>{t.questionLabel}.</strong> {entry.data.question}</p>}
+          <p>{entry.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Page>

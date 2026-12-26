@@ -20,23 +20,51 @@ includes(llms, origin + '/tools/ai-md-exporter/', 'llms.txt');
 includes(llms, origin + '/uk/tools/ai-md-exporter/', 'llms.txt');
 includes(llms, origin + '/privacy/', 'llms.txt');
 includes(llms, origin + '/uk/privacy/', 'llms.txt');
-includes(llms, 'Oleksandr Kunitsyn', 'llms.txt');
-includes(llms, 'Олександр Куніцин', 'llms.txt');
+includes(llms, 'Sasha Kunitsyn (Oleksandr Kunitsyn)', 'llms.txt');
+assert.equal(llms.split('Oleksandr Kunitsyn').length, 2, 'llms.txt should mention the full name once');
 includes(llms, 'originally from Ukraine', 'llms.txt');
-includes(llms, 'Bavaria, Germany', 'llms.txt');
+includes(llms, 'Bavaria, Germany, near a forest', 'llms.txt');
 includes(llms, '## Not to be confused with', 'llms.txt');
 includes(llms, 'A Quiet Builder', 'llms.txt');
 includes(llms, 'AI Garage', 'llms.txt');
 assert.ok(!llms.includes('Silent'));
 assert.ok(!/mitterteich/i.test(llms), 'llms.txt publishes a home town');
-assert.ok(!/https?:\/\/\S*garage/i.test(llms), 'llms.txt invents an AI Garage URL');
+assert.ok(!/https?:\/\/(?!sasha-kunitsyn\.com)\S*garage/i.test(llms), 'llms.txt invents an external AI Garage URL');
 
 const files = readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html')).map(f => f.replaceAll('\\', '/'));
-const slugs = lang => readdirSync('src/content/notes/' + lang).filter(f => f.endsWith('.md')).sort();
-assert.deepEqual(slugs('uk'), slugs('en'), 'Missing note translation');
-const routes = ['', 'notes/', 'privacy/', 'tools/ai-md-exporter/', ...slugs('en').map(file => 'notes/' + file.slice(0, -3) + '/')];
-const expected = ['404.html', ...routes.flatMap(route => [route + 'index.html', 'uk/' + route + 'index.html'])];
+const listMd = (collection, lang) => readdirSync('src/content/' + collection + '/' + lang).filter(f => f.endsWith('.md')).sort();
+const isDraft = (collection, lang, file) => /^draft:\s*true\s*$/m.test(readFileSync('src/content/' + collection + '/' + lang + '/' + file, 'utf8'));
+for (const collection of ['diary', 'cases', 'projects', 'goals']) {
+  assert.deepEqual(listMd(collection, 'uk'), listMd(collection, 'en'), 'Missing ' + collection + ' translation');
+}
+const slugs = lang => listMd('diary', lang);
+const publishedDiary = lang => slugs(lang).filter(file => !isDraft('diary', lang, file));
+const detailRoutes = (collection, prefix) => listMd(collection, 'en').filter(file => !isDraft(collection, 'en', file)).map(file => prefix + file.slice(0, -3) + '/');
+const tagRoutes = [...new Set(['en', 'uk'].flatMap(lang => ['diary', 'cases', 'projects', 'goals'].flatMap(collection => listMd(collection, lang).filter(file => !isDraft(collection, lang, file)).flatMap(file => {
+  const source = readFileSync('src/content/' + collection + '/' + lang + '/' + file, 'utf8');
+  const line = source.match(/^tags:\s*\[(.*)\]/m)?.[1] ?? '';
+  return [...line.matchAll(/"([^"]+)"/g)].map(match => match[1]);
+}))))].sort().map(tag => 'tags/' + tag + '/');
+const routes = [
+  '', 'notes/', 'diary/', 'cases/', 'projects/', 'goals/', 'about/', 'now/', 'contact/', 'tags/',
+  'privacy/', 'tools/ai-md-exporter/',
+  ...detailRoutes('diary', 'notes/'),
+  ...detailRoutes('cases', 'cases/'),
+  ...detailRoutes('projects', 'projects/'),
+  ...detailRoutes('goals', 'goals/'),
+  ...tagRoutes,
+];
+const redirects = ['path/index.html', 'products/index.html', 'uk/path/index.html', 'uk/products/index.html'];
+const expected = ['404.html', ...redirects, ...routes.flatMap(route => [route + 'index.html', 'uk/' + route + 'index.html'])];
 assert.deepEqual(files.sort(), expected.sort(), 'Unexpected routes');
+const rssEn = read('diary/rss.xml');
+const rssUk = read('uk/diary/rss.xml');
+includes(rssEn, origin + '/notes/ai-agent-chat-transcripts/', 'diary/rss.xml');
+includes(rssUk, origin + '/uk/notes/ai-agent-chat-transcripts/', 'uk/diary/rss.xml');
+assert.ok(!rssEn.includes('draft-entry') && !rssUk.includes('draft-entry'), 'RSS includes a draft');
+assert.ok(!sitemap.includes('draft-'), 'sitemap includes a draft');
+assert.ok(!sitemap.includes('/tags/draft/'), 'sitemap includes the draft tag');
+assert.ok(!/https?:\/\/(?!sasha-kunitsyn\.com)\S*postige/i.test(sitemap + rssEn + rssUk + llms), 'llms or feeds invent an external Postige URL');
 
 const countType = (node, type) => {
   if (!node || typeof node !== 'object') return 0;
@@ -44,13 +72,13 @@ const countType = (node, type) => {
   const self = node['@type'] === type ? 1 : 0;
   return self + Object.values(node).reduce((sum, value) => sum + countType(value, type), 0);
 };
-const frontmatter = (lang, slug) => readFileSync('src/content/notes/' + lang + '/' + slug + '.md', 'utf8');
+const frontmatter = (lang, slug) => readFileSync('src/content/diary/' + lang + '/' + slug + '.md', 'utf8');
 const field = (source, name) => source.match(new RegExp('^' + name + ': "([^"]+)"', 'm'))?.[1];
 const modifiedOf = source => field(source, 'updated') ?? field(source, 'modified') ?? field(source, 'published');
 const personId = origin + '/#sasha-kunitsyn';
-const ukHomeDescription = 'Олександр (Саша) Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.';
+const ukHomeDescription = 'Саша Куніцин — Quiet Builder родом з України в Баварії. Досліджую, чого одна людина може досягти з ШІ.';
 const imageAlt = {
-  en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany',
+  en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany, near a forest',
   uk: 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.',
 };
 const siteSource = readFileSync('src/lib/site.ts', 'utf8');
@@ -98,7 +126,7 @@ const privacyCopy = {
     'Questions? Write to <a href="mailto:hello@sasha-kunitsyn.com">hello@sasha-kunitsyn.com</a>.',
   ],
   uk: [
-    'Це особистий некомерційний сайт Олександра (Саші) Куніцина.',
+    'Це особистий некомерційний сайт Саші Куніцина.',
     'Тут немає cookies, скриптів аналітики, реклами чи сторонніх трекерів. На сторінках немає акаунтів, форм збору даних і пікселів відстеження.',
     'Сайт працює як статичні HTML-сторінки на хостингу Cloudflare Pages. Як і будь-який хостинг, Cloudflare обробляє базові технічні дані запитів (зокрема IP-адресу та заголовки браузера), щоб віддавати сторінки й захищати сервіс. Я сам ці дані не збираю і не зберігаю.',
     'Якщо ви напишете на <a href="mailto:hello@sasha-kunitsyn.com">hello@sasha-kunitsyn.com</a>, я бачу лише ваш лист і використовую його тільки для відповіді.',
@@ -114,8 +142,15 @@ for (const file of files) {
   const lang = path.startsWith('/uk/') ? 'uk' : 'en';
   const base = path.replace(/^\/uk\//, '/');
   assert.ok(!/mitterteich/i.test(html), file + ' publishes a home town');
-  assert.ok(!html.includes('AI Garage'), file + ' mentions AI Garage');
+  assert.ok(!/href="https?:\/\/(?!sasha-kunitsyn\.com)[^"]*postige/i.test(html), file + ' links out to Postige');
+  assert.ok(!/facade|фасад|windows and facades|вікна й фасади/i.test(html), file + ' mentions windows or facades');
+  assert.ok(!/financial independence|фінансової незалежності/i.test(html), file + ' mentions financial goals');
   assert.ok(!html.includes('A Silent Builder'), file + ' uses Silent in the brand');
+  if (html.includes('Redirecting to:')) {
+    includes(html, 'noindex', file);
+    continue;
+  }
+  assert.ok(!/draft-case|draft-goal|draft-entry|tags\/draft\/|Drafts to fill in|Чернетки для заповнення|Draft placeholder|Чернетка-заготовка/.test(file + html), file + ' renders a draft placeholder');
   for (const tag of [
     '<html lang="' + lang + '"', '<link rel="canonical" href="' + url + '"',
     'property="og:url" content="' + url + '"', 'name="twitter:card" content="summary_large_image"',
@@ -127,7 +162,14 @@ for (const file of files) {
     'href="' + (lang === 'uk' ? '/uk/privacy/' : '/privacy/') + '"',
     '>' + (lang === 'uk' ? 'Конфіденційність' : 'Privacy') + '<',
   ]) includes(html, tag, file);
-  assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")|<iframe|\son(click|load|error)=/i);
+  assert.doesNotMatch(html, /<iframe|\son(click|load|error)=/i);
+  for (const [, attrs] of html.matchAll(/<script\b([^>]*)>/gi)) {
+    const allowed = /type="application\/ld\+json"/.test(attrs)
+      || /id="theme-boot"/.test(attrs)
+      || /type="module"/.test(attrs)
+      || /src="\/_astro\/[^"]+\.js"/.test(attrs);
+    assert.ok(allowed, file + ' unexpected script ' + attrs);
+  }
   for (const [, target] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const targetPath = target.split('#')[0];
     const targetFile = targetPath.endsWith('/') ? targetPath + 'index.html' : targetPath;
@@ -152,9 +194,15 @@ for (const file of files) {
   }
   if (path === '/') includes(visible, "I'm originally from Ukraine, and now I live in Germany.", file);
   if (path === '/uk/') {
-    includes(visible, 'Мене звати Олександр Куніцин, але всі кличуть Саша.', file);
+    includes(visible, 'Мене звати Саша Куніцин.', file);
     includes(html, 'name="description" content="' + ukHomeDescription + '"', file);
     includes(html, 'property="og:description" content="' + ukHomeDescription + '"', file);
+  }
+  if (base === '/about/') {
+    const fullName = lang === 'uk' ? 'Олександр (Саша) Куніцин' : 'Oleksandr (Sasha) Kunitsyn';
+    assert.ok(!visible.includes(fullName), file + ' shows the full name');
+    includes(html, lang === 'uk' ? 'Про Сашу Куніцина' : 'About Sasha Kunitsyn', file);
+    includes(visible, lang === 'uk' ? 'У мене тиха мишка.' : 'I have a silent mouse.', file);
   }
   if (base === '/privacy/') {
     assert.equal(html.match(/href="mailto:hello@sasha-kunitsyn.com"/g)?.length, 2, file + ' mailto links');
@@ -166,7 +214,7 @@ for (const file of files) {
   assert.ok(Array.isArray(schema['@graph']), file + ' JSON-LD is not a graph');
   assert.ok(!json.includes('mailto:'), file + ' mailto in JSON-LD');
   assert.ok(!/mitterteich/i.test(json), file + ' home town in JSON-LD');
-  assert.ok(!json.includes('AI Garage'), file + ' AI Garage in JSON-LD');
+  assert.ok(!/https?:\/\/(?!sasha-kunitsyn\.com)[^"]*postige/i.test(json), file + ' Postige URL in JSON-LD');
   assert.equal(countType(schema, 'Person'), 1, file + ' duplicate Person');
   const ofType = type => schema['@graph'].filter(node => node['@type'] === type);
   const one = type => {
@@ -180,13 +228,14 @@ for (const file of files) {
   assert.equal(person.url, origin + '/');
   assert.equal(person.email, 'hello@sasha-kunitsyn.com');
   assert.deepEqual(person.nationality, { '@type': 'Country', name: 'Ukraine' });
-  for (const name of ['Oleksandr Kunitsyn', 'Олександр Куніцин', 'Саша Куніцин']) {
-    assert.ok(person.alternateName.includes(name), file + ' alternateName missing ' + name);
-  }
+  assert.deepEqual(person.alternateName, ['Oleksandr Kunitsyn', 'Олександр Куніцин']);
+  assert.equal(person.jobTitle, 'Independent researcher of practical AI');
+  assert.ok(person.description.startsWith('Independent researcher of practical AI possibilities'), file + ' Person description');
   assert.deepEqual(person.knowsAbout, [
     'AI agents', 'digital products', 'practical AI systems', 'workflow automation', 'static websites',
   ]);
-  assert.equal(person.homeLocation.name, 'Bavaria, Germany');
+  assert.equal(person.homeLocation.name, 'Bavaria, Germany, near a forest');
+  assert.ok(!/alps|mountain|гори|гірськ/i.test(html), file + ' mentions mountains');
   assert.equal(person.address, undefined);
   assert.deepEqual(person.sameAs, ['https://x.com/sasha_kunitsyn', 'https://github.com/sasha-kunitsyn']);
   const website = one('WebSite');
@@ -195,7 +244,9 @@ for (const file of files) {
   assert.equal(website.name, 'Sasha Kunitsyn — A Quiet Builder');
   assert.deepEqual(website.inLanguage, ['en', 'uk']);
   assert.deepEqual(website.publisher, { '@id': personId });
-  const primaryType = base === '/' ? 'ProfilePage' : base === '/notes/' ? 'CollectionPage' : base === '/privacy/' || base === '/tools/ai-md-exporter/' ? 'WebPage' : 'Article';
+  const articlePage = /^\/notes\/[^/]+\/$/.test(base);
+  const hub = base !== '/' && base !== '/notes/' && !articlePage && base !== '/privacy/' && base !== '/tools/ai-md-exporter/';
+  const primaryType = base === '/' ? 'ProfilePage' : base === '/notes/' ? 'CollectionPage' : articlePage ? 'Article' : 'WebPage';
   const primary = one(primaryType);
   assert.equal(primary.url, url);
   assert.equal(primary.inLanguage, lang);
@@ -213,9 +264,17 @@ for (const file of files) {
     assert.deepEqual(primary.mainEntity, { '@id': personId });
     assert.equal(ofType('BreadcrumbList').length, 0);
   } else if (primaryType === 'WebPage') {
-    assert.equal(ofType('BreadcrumbList').length, 0);
+    if (hub) {
+      const crumbs = one('BreadcrumbList');
+      const depth = base.split('/').filter(Boolean).length;
+      assert.equal(crumbs.itemListElement.length, depth + 1);
+      assert.equal(crumbs.itemListElement[0].item, origin + (lang === 'uk' ? '/uk/' : '/'));
+      assert.equal(crumbs.itemListElement.at(-1).item, url);
+    } else {
+      assert.equal(ofType('BreadcrumbList').length, 0);
+    }
   } else if (primaryType === 'CollectionPage') {
-    assert.equal(primary.hasPart.length, slugs(lang).length);
+    assert.equal(primary.hasPart.length, publishedDiary(lang).length);
     for (const part of primary.hasPart) checkArticle(part, part.url.split('/').filter(Boolean).pop());
     const crumbs = one('BreadcrumbList');
     assert.equal(crumbs.itemListElement.length, 2);

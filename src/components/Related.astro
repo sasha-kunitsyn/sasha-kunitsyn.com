@@ -1,0 +1,19 @@
+---
+import { copy, pathFor, type Lang } from '../lib/site';
+interface Item { href: string; title: string; kind: string }
+interface Props { lang: Lang; items: Item[] }
+const { lang, items } = Astro.props;
+---
+{items.length > 0 && (
+  <aside class="related">
+    <h2>{copy[lang].related}</h2>
+    <ul>
+      {items.map(item => (
+        <li>
+          <span class="kicker">{item.kind}</span>
+          <a href={item.href}>{item.title}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
