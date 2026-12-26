@@ -44,7 +44,7 @@ export const copy = {
     positioning: 'An independent researcher of practical AI possibilities for ordinary people with limited resources. I research on equal terms with the reader, not as a guru.',
     formula: 'Research question → experiment → result → experience.',
     questionLabel: 'Research question',
-    portraitAlt: 'Portrait of Sasha Kunitsyn',
+    portraitAlt: 'Sasha Kunitsyn',
     principlesTitle: 'Principles',
     principles: [
       'Practice first.',
@@ -156,7 +156,7 @@ export const copy = {
     positioning: 'Незалежний дослідник практичних можливостей ШІ для звичайних людей з обмеженими ресурсами. Досліджую на рівних із читачем, а не як гуру.',
     formula: 'Дослідницьке питання → експеримент → результат → досвід.',
     questionLabel: 'Дослідницьке питання',
-    portraitAlt: 'Портрет Саші Куніцина',
+    portraitAlt: 'Саша Куніцин',
     principlesTitle: 'Принципи',
     principles: [
       'Спочатку практика.',

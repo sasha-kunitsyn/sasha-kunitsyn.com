@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { copy, identity, languagePaths, type Lang } from '../../lib/site';
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
@@ -7,10 +8,17 @@ export const getStaticPaths = languagePaths;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
+const hasPortrait = existsSync('public/images/sasha.webp') || existsSync('public/images/sasha.jpg');
 ---
 <Page {lang} kind="page" path="about/" title={t.aboutTitle + ' — ' + identity.name} description={t.aboutLead}>
   <div class="page-hero">
     <p class="kicker">{t.about}</p>
+    {hasPortrait && (
+      <picture class="portrait-frame about-portrait">
+        {existsSync('public/images/sasha.webp') && <source srcset="/images/sasha.webp" type="image/webp" />}
+        <img class="portrait" src="/images/sasha.jpg" width="720" height="900" alt={t.portraitAlt} loading="eager" decoding="async" />
+      </picture>
+    )}
     <h1>{t.aboutTitle}</h1>
     <p>{t.aboutName}</p>
     <p>{t.aboutLead}</p>

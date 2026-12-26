@@ -163,13 +163,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .intro { width: min(560px, 100%) }
 .hero-person { display: flex; align-items: center; gap: 14px; margin-bottom: 8px }
 .portrait {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
+  width: 88px;
+  height: 110px;
+  border-radius: 44px 44px 18px 18px;
   object-fit: cover;
+  object-position: center 18%;
   border: 1px solid var(--gold);
   background: var(--card);
+  box-shadow: var(--shadow);
 }
+.portrait-frame { display: block; line-height: 0 }
+.about-portrait { margin: 8px 0 16px }
+.about-portrait .portrait { width: 132px; height: 165px; border-radius: 66px 66px 22px 22px }
 .portrait-fallback {
   display: grid;
   place-items: center;
