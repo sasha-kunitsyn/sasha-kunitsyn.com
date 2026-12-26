@@ -2,7 +2,8 @@
 title: "AI MD Exporter"
 description: "Безкоштовне розширення для Chrome. Одна кнопка зберігає чати ChatGPT, Claude, Gemini та Grok як чистий Markdown. Працює у браузері. Ліцензія MIT."
 published: "2026-12-14"
-featured: true
+featured: false
+order: 5
 tags: ["markdown", "chrome", "ai-agents"]
 status: running
 toolPath: "tools/ai-md-exporter/"

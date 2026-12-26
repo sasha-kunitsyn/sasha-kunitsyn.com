@@ -1,6 +1,6 @@
 # Sasha Kunitsyn — A Quiet Builder
 
-> Sasha Kunitsyn (Oleksandr Kunitsyn) is originally from Ukraine and lives in Bavaria, Germany. He installs windows and facades by day and builds his own small digital products and practical AI systems in the evenings.
+> Sasha Kunitsyn (Oleksandr Kunitsyn) is originally from Ukraine and lives in Bavaria, Germany. He has a full-time main job and researches practical AI possibilities in the evenings. The mission is exploring what one person can achieve with AI.
 
 ## Identity
 
@@ -35,7 +35,11 @@ This is Sasha Kunitsyn, an independent builder in Bavaria, Germany ("A Quiet Bui
 ## Cases, projects, and goals
 
 - [Cases](https://sasha-kunitsyn.com/cases/): Practical finished results. No public case study is listed yet.
-- [Projects](https://sasha-kunitsyn.com/projects/): Evening projects shown as research, with a status badge.
+- [Projects](https://sasha-kunitsyn.com/projects/): Research projects with a question and an honest status.
+- [Postige](https://sasha-kunitsyn.com/projects/postige/): Can one person rank a site in search with AI agents? Named as text only; no outbound link yet.
+- [AI Garage](https://sasha-kunitsyn.com/projects/ai-garage/): Can you sell without blogging?
+- [The Legendary Driver](https://sasha-kunitsyn.com/projects/legendary-driver/): Can an AI-run project get AI assistants to mention it?
+- [YouTube in English](https://sasha-kunitsyn.com/projects/youtube-english/): Can I run an English channel without speaking English? Status: planned.
 - [AI MD Exporter project](https://sasha-kunitsyn.com/projects/ai-md-exporter/)
 - [Goals](https://sasha-kunitsyn.com/goals/): Mission and principles, plus goals as they are published.
 
@@ -46,4 +50,4 @@ This is Sasha Kunitsyn, an independent builder in Bavaria, Germany ("A Quiet Bui
 
 ## Independent projects
 
-Case studies of independent projects will be linked here once they are published. AI Garage is one such future case study. No URL or metrics are listed until a public page exists.
+Research projects are listed on the Projects pages. No outbound Postige link is published yet. AI Garage has no public product URL until a public page exists.

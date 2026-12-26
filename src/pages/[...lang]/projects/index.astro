@@ -17,6 +17,7 @@ const drafts = (await listProjects(lang, true)).filter(entry => entry.data.draft
     <p class="kicker">{t.projects}</p>
     <h1>{t.projectsTitle}</h1>
     <p>{t.projectsLead}</p>
+    <p>{t.formula}</p>
   </div>
   <div class="reading">
     <div class="cards">
@@ -25,6 +26,7 @@ const drafts = (await listProjects(lang, true)).filter(entry => entry.data.draft
           <StatusBadge label={t.statusLabel} value={t.statusNames[entry.data.status]} />
           {entry.data.endState && <StatusBadge label={t.endStateLabel} value={t.endStateNames[entry.data.endState]} />}
           <h2>{entry.data.title}</h2>
+          {entry.data.question && <p><strong>{t.questionLabel}.</strong> {entry.data.question}</p>}
           <p>{entry.data.description}</p>
         </a>
       ))}

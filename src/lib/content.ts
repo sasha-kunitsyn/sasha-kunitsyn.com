@@ -24,7 +24,7 @@ export async function listCases(lang: Lang, includeDrafts = false) {
 
 export async function listProjects(lang: Lang, includeDrafts = false) {
   const entries = await getCollection('projects', entry => inLang(lang)(entry) && (includeDrafts || published(entry)));
-  return entries.sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.title.localeCompare(b.data.title));
+  return entries.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || Number(b.data.featured) - Number(a.data.featured) || a.data.title.localeCompare(b.data.title));
 }
 
 export async function listGoals(lang: Lang, includeDrafts = false) {

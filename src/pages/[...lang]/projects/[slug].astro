@@ -37,6 +37,7 @@ const related = [
       {entry.data.endState && <StatusBadge label={t.endStateLabel} value={t.endStateNames[entry.data.endState]} />}
     </p>
     <Tags {lang} tags={entry.data.tags} />
+    {entry.data.question && <p class="lead"><strong>{t.questionLabel}.</strong> {entry.data.question}</p>}
     {entry.data.toolPath && <p class="contacts"><a class="button primary" href={pathFor(lang, entry.data.toolPath)}>{t.viewProduct}</a></p>}
     <div class="prose"><Content /></div>
     <Related {lang} items={related} />

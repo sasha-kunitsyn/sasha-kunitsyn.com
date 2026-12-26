@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { copy, identity, languagePaths, pathFor, type Lang } from '../../lib/site';
 import { listCases, listDiary, listGoals, listProjects, slugOf } from '../../lib/content';
 import Page from '../../layouts/Page.astro';
@@ -12,7 +13,9 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const notes = await listDiary(lang);
 const cases = await listCases(lang);
-const projects = await listProjects(lang);
+const projects = (await listProjects(lang)).filter(project => project.data.featured);
+const portrait = existsSync('public/images/sasha.webp') ? '/images/sasha.webp'
+  : existsSync('public/images/sasha.jpg') ? '/images/sasha.jpg' : '';
 const goals = await listGoals(lang);
 const featuredCase = cases.find(entry => entry.data.featured) ?? cases[0];
 const title = identity.name + ' — ' + t.role;
@@ -22,10 +25,17 @@ const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.lo
   <section class="hero">
     <img class="hero-art" src="/images/alps.webp" srcset="/images/alps-small.webp 800w, /images/alps.webp 1260w" sizes="(max-width: 860px) 92vw, 1120px" width="1260" height="840" alt="" fetchpriority="high" />
     <div class="intro">
-      <div class="location"><Icon name="pin" size={17} />{t.location}</div>
+      <div class="hero-person">
+        {portrait
+          ? <img class="portrait" src={portrait} width="96" height="96" alt={t.portraitAlt} />
+          : <span class="portrait portrait-fallback" aria-hidden="true">SK</span>}
+        <div class="location"><Icon name="pin" size={17} />{t.location}</div>
+      </div>
       <h1>{identity.name} <em>— {t.role}</em></h1>
-      <p>{t.bio}</p>
+      <p class="mission-line">{t.mission}</p>
+      <p>{t.positioning}</p>
       <p class="who">{t.story[1]}</p>
+      <p class="formula">{t.formula}</p>
       <div class="shift" role="group" aria-label={t.shift}>
         <button type="button" data-shift="day">{t.day}</button>
         <button type="button" data-shift="evening" aria-pressed="true">{t.evening}</button>
@@ -68,6 +78,7 @@ const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.lo
         <a class="tile span-12" href={pathFor(lang, 'projects/' + slugOf(project) + '/')}>
           <StatusBadge label={t.statusLabel} value={t.statusNames[project.data.status]} />
           <h3>{project.data.title}</h3>
+          {project.data.question && <p><strong>{t.questionLabel}.</strong> {project.data.question}</p>}
           <p>{project.data.description}</p>
         </a>
       ))}

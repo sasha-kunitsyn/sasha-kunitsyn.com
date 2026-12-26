@@ -29,7 +29,7 @@ includes(llms, 'A Quiet Builder', 'llms.txt');
 includes(llms, 'AI Garage', 'llms.txt');
 assert.ok(!llms.includes('Silent'));
 assert.ok(!/mitterteich/i.test(llms), 'llms.txt publishes a home town');
-assert.ok(!/https?:\/\/\S*garage/i.test(llms), 'llms.txt invents an AI Garage URL');
+assert.ok(!/https?:\/\/(?!sasha-kunitsyn\.com)\S*garage/i.test(llms), 'llms.txt invents an external AI Garage URL');
 
 const files = readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html')).map(f => f.replaceAll('\\', '/'));
 const listMd = (collection, lang) => readdirSync('src/content/' + collection + '/' + lang).filter(f => f.endsWith('.md')).sort();
@@ -64,7 +64,7 @@ includes(rssUk, origin + '/uk/notes/ai-agent-chat-transcripts/', 'uk/diary/rss.x
 assert.ok(!rssEn.includes('draft-entry') && !rssUk.includes('draft-entry'), 'RSS includes a draft');
 assert.ok(!sitemap.includes('draft-'), 'sitemap includes a draft');
 assert.ok(!sitemap.includes('/tags/draft/'), 'sitemap includes the draft tag');
-assert.ok(!/postige/i.test(sitemap + rssEn + rssUk + llms), 'Postige is mentioned');
+assert.ok(!/https?:\/\/(?!sasha-kunitsyn\.com)\S*postige/i.test(sitemap + rssEn + rssUk + llms), 'llms or feeds invent an external Postige URL');
 
 const countType = (node, type) => {
   if (!node || typeof node !== 'object') return 0;
@@ -76,7 +76,7 @@ const frontmatter = (lang, slug) => readFileSync('src/content/diary/' + lang + '
 const field = (source, name) => source.match(new RegExp('^' + name + ': "([^"]+)"', 'm'))?.[1];
 const modifiedOf = source => field(source, 'updated') ?? field(source, 'modified') ?? field(source, 'published');
 const personId = origin + '/#sasha-kunitsyn';
-const ukHomeDescription = 'Саша Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.';
+const ukHomeDescription = 'Саша Куніцин — Quiet Builder родом з України в Баварії. Досліджую, чого одна людина може досягти з ШІ.';
 const imageAlt = {
   en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany',
   uk: 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.',
@@ -142,13 +142,15 @@ for (const file of files) {
   const lang = path.startsWith('/uk/') ? 'uk' : 'en';
   const base = path.replace(/^\/uk\//, '/');
   assert.ok(!/mitterteich/i.test(html), file + ' publishes a home town');
-  assert.ok(!/postige/i.test(html), file + ' mentions Postige');
+  assert.ok(!/href="https?:\/\/(?!sasha-kunitsyn\.com)[^"]*postige/i.test(html), file + ' links out to Postige');
+  assert.ok(!/facade|фасад|windows and facades|вікна й фасади/i.test(html), file + ' mentions windows or facades');
+  assert.ok(!/financial independence|фінансової незалежності/i.test(html), file + ' mentions financial goals');
   assert.ok(!html.includes('A Silent Builder'), file + ' uses Silent in the brand');
   if (html.includes('Redirecting to:')) {
     includes(html, 'noindex', file);
     continue;
   }
-  const draftPage = /draft-case|draft-goal|draft-entry|ai-garage|tags\/draft\//.test(file);
+  const draftPage = /draft-case|draft-goal|draft-entry|tags\/draft\//.test(file);
   for (const tag of [
     '<html lang="' + lang + '"', '<link rel="canonical" href="' + url + '"',
     'property="og:url" content="' + url + '"', 'name="twitter:card" content="summary_large_image"',
@@ -217,7 +219,7 @@ for (const file of files) {
   assert.ok(Array.isArray(schema['@graph']), file + ' JSON-LD is not a graph');
   assert.ok(!json.includes('mailto:'), file + ' mailto in JSON-LD');
   assert.ok(!/mitterteich/i.test(json), file + ' home town in JSON-LD');
-  assert.ok(!/postige/i.test(json), file + ' Postige in JSON-LD');
+  assert.ok(!/https?:\/\/(?!sasha-kunitsyn\.com)[^"]*postige/i.test(json), file + ' Postige URL in JSON-LD');
   assert.equal(countType(schema, 'Person'), 1, file + ' duplicate Person');
   const ofType = type => schema['@graph'].filter(node => node['@type'] === type);
   const one = type => {
@@ -233,7 +235,7 @@ for (const file of files) {
   assert.deepEqual(person.nationality, { '@type': 'Country', name: 'Ukraine' });
   assert.deepEqual(person.alternateName, ['Oleksandr Kunitsyn', 'Олександр Куніцин']);
   assert.equal(person.jobTitle, 'Independent researcher of practical AI');
-  assert.ok(person.description.startsWith('Independent researcher of practical AI, based in Germany.'), file + ' Person description');
+  assert.ok(person.description.startsWith('Independent researcher of practical AI possibilities'), file + ' Person description');
   assert.deepEqual(person.knowsAbout, [
     'AI agents', 'digital products', 'practical AI systems', 'workflow automation', 'static websites',
   ]);

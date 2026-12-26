@@ -2,7 +2,8 @@
 title: "AI MD Exporter"
 description: "A free Chrome extension. One button saves ChatGPT, Claude, Gemini, and Grok chats as clean Markdown. It runs in the browser. MIT license."
 published: "2026-12-14"
-featured: true
+featured: false
+order: 5
 tags: ["markdown", "chrome", "ai-agents"]
 status: running
 toolPath: "tools/ai-md-exporter/"
