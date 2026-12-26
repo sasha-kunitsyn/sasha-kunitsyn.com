@@ -1,5 +1,5 @@
 ---
-import { copy, languagePaths, pathFor, type Lang, nameFor } from '../../../lib/site';
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../../lib/site';
 import { listCases, slugOf } from '../../../lib/content';
 import Page from '../../../layouts/Page.astro';
 import Tags from '../../../components/Tags.astro';
@@ -12,7 +12,7 @@ const t = copy[lang];
 const published = await listCases(lang);
 const drafts = (await listCases(lang, true)).filter(entry => entry.data.draft);
 ---
-<Page {lang} kind="page" path="cases/" title={t.casesTitle + ' — ' + nameFor(lang)} description={t.casesLead}>
+<Page {lang} kind="page" path="cases/" title={t.casesTitle + ' — ' + identity.name} description={t.casesLead}>
   <div class="page-hero">
     <p class="kicker">{t.cases}</p>
     <h1>{t.casesTitle}</h1>

@@ -20,8 +20,8 @@ includes(llms, origin + '/tools/ai-md-exporter/', 'llms.txt');
 includes(llms, origin + '/uk/tools/ai-md-exporter/', 'llms.txt');
 includes(llms, origin + '/privacy/', 'llms.txt');
 includes(llms, origin + '/uk/privacy/', 'llms.txt');
-includes(llms, 'Oleksandr Kunitsyn', 'llms.txt');
-includes(llms, 'Олександр Куніцин', 'llms.txt');
+includes(llms, 'Sasha Kunitsyn (Oleksandr Kunitsyn)', 'llms.txt');
+assert.equal(llms.split('Oleksandr Kunitsyn').length, 2, 'llms.txt should mention the full name once');
 includes(llms, 'originally from Ukraine', 'llms.txt');
 includes(llms, 'Bavaria, Germany', 'llms.txt');
 includes(llms, '## Not to be confused with', 'llms.txt');
@@ -76,10 +76,10 @@ const frontmatter = (lang, slug) => readFileSync('src/content/diary/' + lang + '
 const field = (source, name) => source.match(new RegExp('^' + name + ': "([^"]+)"', 'm'))?.[1];
 const modifiedOf = source => field(source, 'updated') ?? field(source, 'modified') ?? field(source, 'published');
 const personId = origin + '/#sasha-kunitsyn';
-const ukHomeDescription = 'Олександр Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.';
+const ukHomeDescription = 'Олександр (Саша) Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.';
 const imageAlt = {
-  en: 'Oleksandr Kunitsyn — A Quiet Builder · Bavaria, Germany',
-  uk: 'Олександр Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.',
+  en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany',
+  uk: 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.',
 };
 const siteSource = readFileSync('src/lib/site.ts', 'utf8');
 const downloadUrl = siteSource.match(/downloadUrl: '([^']+)'/)?.[1];
@@ -119,14 +119,14 @@ const toolCopy = {
 };
 const privacyCopy = {
   en: [
-    'This is a personal, non-commercial site run by Oleksandr Kunitsyn.',
+    'This is a personal, non-commercial site run by Sasha Kunitsyn.',
     "I don't use cookies, analytics scripts, ads, or third-party trackers here. There are no user accounts, forms, or tracking pixels on these pages.",
     "The site is static HTML hosted on Cloudflare Pages. Like any web host, Cloudflare processes basic technical request data (such as IP address and browser headers) to deliver the pages and keep the service secure. I don't store or collect that data myself.",
     'If you email me at <a href="mailto:hello@sasha-kunitsyn.com">hello@sasha-kunitsyn.com</a>, I only see what you send and use it to reply.',
     'Questions? Write to <a href="mailto:hello@sasha-kunitsyn.com">hello@sasha-kunitsyn.com</a>.',
   ],
   uk: [
-    'Це особистий некомерційний сайт Олександра Куніцина.',
+    'Це особистий некомерційний сайт Олександра (Саші) Куніцина.',
     'Тут немає cookies, скриптів аналітики, реклами чи сторонніх трекерів. На сторінках немає акаунтів, форм збору даних і пікселів відстеження.',
     'Сайт працює як статичні HTML-сторінки на хостингу Cloudflare Pages. Як і будь-який хостинг, Cloudflare обробляє базові технічні дані запитів (зокрема IP-адресу та заголовки браузера), щоб віддавати сторінки й захищати сервіс. Я сам ці дані не збираю і не зберігаю.',
     'Якщо ви напишете на <a href="mailto:hello@sasha-kunitsyn.com">hello@sasha-kunitsyn.com</a>, я бачу лише ваш лист і використовую його тільки для відповіді.',
@@ -154,7 +154,7 @@ for (const file of files) {
     'property="og:url" content="' + url + '"', 'name="twitter:card" content="summary_large_image"',
     'property="og:image"', 'name="twitter:image"', 'property="og:title"', 'property="og:description"',
     'name="twitter:title"', 'name="twitter:description"', 'name="description"', '<h1',
-    'property="og:site_name" content="' + (lang === 'uk' ? 'Олександр Куніцин' : 'Oleksandr Kunitsyn') + ' — A Quiet Builder"',
+    'property="og:site_name" content="Sasha Kunitsyn — A Quiet Builder"',
     'property="og:image:alt" content="' + imageAlt[lang] + '"',
     'name="twitter:image:alt" content="' + imageAlt[lang] + '"',
     'href="' + (lang === 'uk' ? '/uk/privacy/' : '/privacy/') + '"',
@@ -203,6 +203,10 @@ for (const file of files) {
     includes(html, 'name="description" content="' + ukHomeDescription + '"', file);
     includes(html, 'property="og:description" content="' + ukHomeDescription + '"', file);
   }
+  if (base === '/about/') {
+    const fullName = lang === 'uk' ? 'Олександр (Саша) Куніцин' : 'Oleksandr (Sasha) Kunitsyn';
+    assert.equal(visible.split(fullName).length, 2, file + ' full name should appear once');
+  }
   if (base === '/privacy/') {
     assert.equal(html.match(/href="mailto:hello@sasha-kunitsyn.com"/g)?.length, 2, file + ' mailto links');
     for (const paragraph of privacyCopy[lang]) includes(visible, paragraph, file);
@@ -223,13 +227,13 @@ for (const file of files) {
   };
   const person = one('Person');
   assert.equal(person['@id'], personId);
-  assert.equal(person.name, 'Oleksandr Kunitsyn');
+  assert.equal(person.name, 'Sasha Kunitsyn');
   assert.equal(person.url, origin + '/');
   assert.equal(person.email, 'hello@sasha-kunitsyn.com');
   assert.deepEqual(person.nationality, { '@type': 'Country', name: 'Ukraine' });
-  const alternate = Array.isArray(person.alternateName) ? person.alternateName : [person.alternateName];
-  assert.ok(alternate.includes('Sasha Kunitsyn'), file + ' alternateName missing Sasha Kunitsyn');
-  if (lang === 'uk') assert.ok(alternate.includes('Олександр Куніцин'), file + ' alternateName missing Олександр Куніцин');
+  assert.deepEqual(person.alternateName, ['Oleksandr Kunitsyn', 'Олександр Куніцин']);
+  assert.equal(person.jobTitle, 'Independent researcher of practical AI');
+  assert.ok(person.description.startsWith('Independent researcher of practical AI, based in Germany.'), file + ' Person description');
   assert.deepEqual(person.knowsAbout, [
     'AI agents', 'digital products', 'practical AI systems', 'workflow automation', 'static websites',
   ]);
@@ -239,7 +243,7 @@ for (const file of files) {
   const website = one('WebSite');
   assert.equal(website['@id'], origin + '/#website');
   assert.equal(website.url, origin + '/');
-  assert.equal(website.name, (lang === 'uk' ? 'Олександр Куніцин' : 'Oleksandr Kunitsyn') + ' — A Quiet Builder');
+  assert.equal(website.name, 'Sasha Kunitsyn — A Quiet Builder');
   assert.deepEqual(website.inLanguage, ['en', 'uk']);
   assert.deepEqual(website.publisher, { '@id': personId });
   const articlePage = /^\/notes\/[^/]+\/$/.test(base);
@@ -317,7 +321,7 @@ for (const file of files) {
     includes(html, 'src="/images/ai-md-exporter-markdown-export.webp"', file);
     includes(html, 'name="description" content="' + copy.description + '"', file);
     includes(html, 'property="og:description" content="' + copy.description + '"', file);
-    includes(html, 'property="og:title" content="AI MD Exporter v2.3.0 — ' + (lang === 'uk' ? 'Олександр Куніцин' : 'Oleksandr Kunitsyn') + '"', file);
+    includes(html, 'property="og:title" content="AI MD Exporter v2.3.0 — Sasha Kunitsyn"', file);
     includes(visible, '>' + copy.download + '<', file);
     includes(visible, 'v2.3.0', file);
     for (const part of [copy.install, copy.unzip, 'chrome://extensions', copy.mode, copy.unpacked, 'ai-md-exporter-v2.3.0', 'manifest.json', copy.after, copy.videoAlt, copy.summary, copy.source, copy.alt]) {

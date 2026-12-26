@@ -1,5 +1,5 @@
 ---
-import { copy, identity, languagePaths, type Lang, nameFor } from '../../lib/site';
+import { copy, identity, languagePaths, type Lang } from '../../lib/site';
 import Page from '../../layouts/Page.astro';
 
 export const getStaticPaths = languagePaths;
@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const email = identity.email.replace(/^mailto:/, '');
 ---
-<Page lang={lang} kind="page" path="privacy/" title={t.privacy + ' — ' + nameFor(lang)} description={t.privacyDescription}>
+<Page lang={lang} kind="page" path="privacy/" title={t.privacy + ' — ' + identity.name} description={t.privacyDescription}>
   <div class="page-hero">
     <p class="kicker">{t.privacy}</p>
     <h1>{t.privacy}</h1>

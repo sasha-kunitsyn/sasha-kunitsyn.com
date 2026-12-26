@@ -1,6 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
-import { copy, exporter, identity, locales, nameFor, pathFor, type Lang } from '../lib/site';
+import { copy, exporter, identity, locales, pathFor, type Lang } from '../lib/site';
 import { slugOf, type Note } from '../lib/notes';
 import Icon from '../components/Icon.astro';
 import '@fontsource-variable/inter/wght.css';
@@ -34,17 +34,18 @@ const url = absolute(isError ? '/404.html' : pathFor(lang, path));
 const image = absolute('/images/quiet-builder.jpg');
 const avatar = '/images/sasha-avatar.jpg';
 const hasAvatar = existsSync('public' + avatar);
-const displayName = nameFor(lang);
-const brand = displayName + ' — A Quiet Builder';
+const brand = 'Sasha Kunitsyn — A Quiet Builder';
 const imageAlt = lang === 'uk'
-  ? 'Олександр Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.'
-  : 'Oleksandr Kunitsyn — A Quiet Builder · Bavaria, Germany';
+  ? 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.'
+  : 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany';
 const personId = origin + '/#sasha-kunitsyn';
 const author = { '@id': personId };
 const person = {
   '@type': 'Person', '@id': personId,
-  name: identity.name, alternateName: lang === 'uk' ? [identity.alternateName, identity.nameUk] : identity.alternateName,
-  description: t.bio, url: origin + '/', email: identity.email.replace(/^mailto:/, ''),
+  name: identity.name, alternateName: ['Oleksandr Kunitsyn', 'Олександр Куніцин'],
+  jobTitle: 'Independent researcher of practical AI',
+  description: 'Independent researcher of practical AI, based in Germany. ' + t.bio,
+  url: origin + '/', email: identity.email.replace(/^mailto:/, ''),
   nationality: { '@type': 'Country', name: 'Ukraine' },
   homeLocation: { '@type': 'Place', name: identity.location },
   knowsAbout: ['AI agents', 'digital products', 'practical AI systems', 'workflow automation', 'static websites'],
@@ -98,7 +99,7 @@ const sectionPath = section === 'tools' ? exporter.path : section ? section + '/
 const trail = [
   { name: t.home, item: absolute(home) },
   ...(sectionName ? [{ name: sectionName, item: absolute(pathFor(lang, section === 'notes' || props.kind === 'article' || props.kind === 'list' ? 'notes/' : sectionPath)) }] : []),
-  ...(path && path !== sectionPath && path !== 'notes/' && sectionName ? [{ name: title.replace(' — ' + displayName, ''), item: url }] : []),
+  ...(path && path !== sectionPath && path !== 'notes/' && sectionName ? [{ name: title.replace(' — ' + identity.name, ''), item: url }] : []),
 ];
 const showCrumbs = !isError && kind !== 'home' && path !== 'privacy/' && path !== exporter.path;
 const schema = {
@@ -123,7 +124,7 @@ const hideFromIndex = isError || draft;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={displayName} />
+    <meta name="author" content={identity.name} />
     <meta name="theme-color" content="#0B0D10" />
     <link rel="icon" type="image/svg+xml" href="/images/sk.svg" />
     <link rel="canonical" href={url} />
@@ -172,8 +173,8 @@ const hideFromIndex = isError || draft;
     <div class="progress" aria-hidden="true"></div>
     <a class="skip" href="#content">{t.skip}</a>
     <header class="shell site-header">
-      <a class="mark" href={home} aria-label={displayName + ' · ' + t.home}>
-        {hasAvatar ? <img class="avatar" height="48" width="48" alt={displayName} src={avatar} />
+      <a class="mark" href={home} aria-label={identity.name + ' · ' + t.home}>
+        {hasAvatar ? <img class="avatar" height="48" width="48" alt={identity.name} src={avatar} />
           : <img height="42" width="58" alt="" src="/images/sk.svg" />}
       </a>
       <nav class="primary-nav" aria-label={lang === 'uk' ? 'Навігація' : 'Navigation'}>
@@ -203,7 +204,7 @@ const hideFromIndex = isError || draft;
     </header>
     <main id="content" class="shell"><slot /></main>
     <footer class="shell">
-      <span>© {new Date().getUTCFullYear()} {displayName}</span>
+      <span>© {new Date().getUTCFullYear()} {identity.name}</span>
       <nav aria-label={lang === 'uk' ? 'Підвал' : 'Footer'}>
         <a href={pathFor(lang, 'now/')}>{t.now}</a>
         <a href={pathFor(lang, 'contact/')}>{t.contact}</a>

@@ -1,12 +1,11 @@
-# Oleksandr Kunitsyn — A Quiet Builder
+# Sasha Kunitsyn — A Quiet Builder
 
-> Oleksandr Kunitsyn (Олександр Куніцин), also known as Sasha Kunitsyn, is originally from Ukraine and lives in Bavaria, Germany. He installs windows and facades by day and builds his own small digital products and practical AI systems in the evenings.
+> Sasha Kunitsyn (Oleksandr Kunitsyn) is originally from Ukraine and lives in Bavaria, Germany. He installs windows and facades by day and builds his own small digital products and practical AI systems in the evenings.
 
 ## Identity
 
-- Public name: Oleksandr Kunitsyn — A Quiet Builder
-- Ukrainian name: Олександр Куніцин
-- Also known as: Sasha Kunitsyn
+- Public name: Sasha Kunitsyn — A Quiet Builder
+- Ukrainian name: Саша Куніцин
 - Origin: Ukraine
 - Lives in: Bavaria, Germany
 - [Home and personal story](https://sasha-kunitsyn.com/)
@@ -23,7 +22,7 @@
 
 ## Not to be confused with
 
-This is Oleksandr Kunitsyn, also known as Sasha Kunitsyn, an independent builder in Bavaria, Germany ("A Quiet Builder"), originally from Ukraine — not an unrelated namesake. His GitHub handle is sasha-kunitsyn (with a hyphen) and his X handle is sasha_kunitsyn (with an underscore). He is distinct from the machine learning researcher known as sashakunitsyn.
+This is Sasha Kunitsyn, an independent builder in Bavaria, Germany ("A Quiet Builder"), originally from Ukraine — not an unrelated namesake. His GitHub handle is sasha-kunitsyn (with a hyphen) and his X handle is sasha_kunitsyn (with an underscore). He is distinct from the machine learning researcher known as sashakunitsyn.
 
 ## Diary
 

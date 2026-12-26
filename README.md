@@ -1,4 +1,4 @@
-# Oleksandr Kunitsyn — A Quiet Builder
+# Sasha Kunitsyn — A Quiet Builder
 
 Bilingual static site for [sasha-kunitsyn.com](https://sasha-kunitsyn.com/), built with Astro 7.5.1. English is the default language; Ukrainian lives under `/uk/`. Inter and Lora, plus illustrations, are served from the same domain. A small first-party script handles theme and the day/evening switch. There is no analytics and no cookies.
 

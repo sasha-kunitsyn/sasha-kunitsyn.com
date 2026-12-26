@@ -4,7 +4,7 @@ import { listDiary, slugOf } from '../../../lib/content';
 export async function GET(context: { site: URL }) {
   const notes = await listDiary('uk');
   return rss({
-    title: 'Олександр Куніцин — Щоденник',
+    title: 'Sasha Kunitsyn — Щоденник',
     description: 'Дослідницький щоденник вечірніх проєктів: інструменти, які створюю, як ними користуюся і чого вчуся.',
     site: context.site,
     items: notes.map(note => ({

@@ -1,15 +1,13 @@
 export const identity = {
-  name: 'Oleksandr Kunitsyn',
-  nameUk: 'Олександр Куніцин',
-  alternateName: 'Sasha Kunitsyn',
+  name: 'Sasha Kunitsyn',
   location: 'Bavaria, Germany',
   email: 'mailto:hello@sasha-kunitsyn.com',
   x: 'https://x.com/sasha_kunitsyn',
   github: 'https://github.com/sasha-kunitsyn',
 };
+
 export const locales = ['en', 'uk'] as const;
 export type Lang = (typeof locales)[number];
-export const nameFor = (lang: Lang) => (lang === 'uk' ? identity.nameUk : identity.name);
 export const languagePaths = () => locales.map(lang => ({
   params: { lang: lang === 'uk' ? lang : undefined },
   props: { lang },
@@ -102,14 +100,14 @@ export const copy = {
     privacy: 'Privacy',
     privacyDescription: 'A personal, non-commercial site with no cookies, analytics, ads, or third-party trackers.',
     privacyBody: [
-      'This is a personal, non-commercial site run by Oleksandr Kunitsyn.',
+      'This is a personal, non-commercial site run by Sasha Kunitsyn.',
       "I don't use cookies, analytics scripts, ads, or third-party trackers here. There are no user accounts, forms, or tracking pixels on these pages.",
       "The site is static HTML hosted on Cloudflare Pages. Like any web host, Cloudflare processes basic technical request data (such as IP address and browser headers) to deliver the pages and keep the service secure. I don't store or collect that data myself.",
       'If you email me at hello@sasha-kunitsyn.com, I only see what you send and use it to reply.',
       'Questions? Write to hello@sasha-kunitsyn.com.',
     ],
     tool: {
-      title: `AI MD Exporter v${exporter.version} — Oleksandr Kunitsyn`,
+      title: `AI MD Exporter v${exporter.version} — Sasha Kunitsyn`,
       description: 'A free Chrome extension. One button saves ChatGPT, Claude, Gemini, and Grok chats as clean Markdown. It runs in your browser. MIT license.',
       lead: 'One button. Save a chat as a clean file.',
       download: 'Download',
@@ -186,10 +184,11 @@ export const copy = {
     casesEmpty: 'Публічного кейсу ще немає. Поки сторінки немає, немає ні адреси, ні метрик, якими можна поділитися.',
     productsTitle: 'Продукти', productsLead: 'Невеликі цифрові продукти, які створюю вечорами після основної роботи.',
     aboutTitle: 'Про мене', aboutLead: 'Коротко про те, хто я і чому вечори йдуть на створення.',
+    aboutName: 'Олександр (Саша) Куніцин',
     readStory: 'Читати повну історію', viewProduct: 'Відкрити сторінку продукту',
     role: 'A Quiet Builder', location: 'Баварія, Німеччина',
     bio: 'Після роботи створюю невеликі продукти й практичні ШІ-системи. Ділюся реальними налаштуваннями, тихими тестами зростання й чесними польовими нотатками. Без хайпу.',
-    homeDescription: 'Олександр Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.',
+    homeDescription: 'Олександр (Саша) Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.',
     storyTitle: 'Моя історія',
     story: [
       "У мене тиха мишка. І я часто розмовляю зі ШІ пошепки. Бо моя сім'я вже спить.",
@@ -210,14 +209,14 @@ export const copy = {
     privacy: 'Конфіденційність',
     privacyDescription: 'Особистий некомерційний сайт без cookies, аналітики, реклами чи сторонніх трекерів.',
     privacyBody: [
-      'Це особистий некомерційний сайт Олександра Куніцина.',
+      'Це особистий некомерційний сайт Олександра (Саші) Куніцина.',
       'Тут немає cookies, скриптів аналітики, реклами чи сторонніх трекерів. На сторінках немає акаунтів, форм збору даних і пікселів відстеження.',
       'Сайт працює як статичні HTML-сторінки на хостингу Cloudflare Pages. Як і будь-який хостинг, Cloudflare обробляє базові технічні дані запитів (зокрема IP-адресу та заголовки браузера), щоб віддавати сторінки й захищати сервіс. Я сам ці дані не збираю і не зберігаю.',
       'Якщо ви напишете на hello@sasha-kunitsyn.com, я бачу лише ваш лист і використовую його тільки для відповіді.',
       'Є запитання? Пишіть на hello@sasha-kunitsyn.com.',
     ],
     tool: {
-      title: `AI MD Exporter v${exporter.version} — Олександр Куніцин`,
+      title: `AI MD Exporter v${exporter.version} — Sasha Kunitsyn`,
       description: 'Безкоштовне розширення для Chrome. Одна кнопка зберігає чати ChatGPT, Claude, Gemini та Grok як чистий Markdown. Працює у браузері. Ліцензія MIT.',
       lead: 'Одна кнопка. Збережіть чат у чистий файл.',
       download: 'Завантажити',
