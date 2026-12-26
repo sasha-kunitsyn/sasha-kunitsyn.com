@@ -23,7 +23,7 @@ includes(llms, origin + '/uk/privacy/', 'llms.txt');
 includes(llms, 'Sasha Kunitsyn (Oleksandr Kunitsyn)', 'llms.txt');
 assert.equal(llms.split('Oleksandr Kunitsyn').length, 2, 'llms.txt should mention the full name once');
 includes(llms, 'originally from Ukraine', 'llms.txt');
-includes(llms, 'Bavaria, Germany', 'llms.txt');
+includes(llms, 'Bavaria, Germany, near a forest', 'llms.txt');
 includes(llms, '## Not to be confused with', 'llms.txt');
 includes(llms, 'A Quiet Builder', 'llms.txt');
 includes(llms, 'AI Garage', 'llms.txt');
@@ -78,7 +78,7 @@ const modifiedOf = source => field(source, 'updated') ?? field(source, 'modified
 const personId = origin + '/#sasha-kunitsyn';
 const ukHomeDescription = 'Саша Куніцин — Quiet Builder родом з України в Баварії. Досліджую, чого одна людина може досягти з ШІ.';
 const imageAlt = {
-  en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany',
+  en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany, near a forest',
   uk: 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.',
 };
 const siteSource = readFileSync('src/lib/site.ts', 'utf8');
@@ -239,7 +239,8 @@ for (const file of files) {
   assert.deepEqual(person.knowsAbout, [
     'AI agents', 'digital products', 'practical AI systems', 'workflow automation', 'static websites',
   ]);
-  assert.equal(person.homeLocation.name, 'Bavaria, Germany');
+  assert.equal(person.homeLocation.name, 'Bavaria, Germany, near a forest');
+  assert.ok(!/alps|mountain|гори|гірськ/i.test(html), file + ' mentions mountains');
   assert.equal(person.address, undefined);
   assert.deepEqual(person.sameAs, ['https://x.com/sasha_kunitsyn', 'https://github.com/sasha-kunitsyn']);
   const website = one('WebSite');

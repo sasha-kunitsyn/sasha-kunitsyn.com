@@ -1,13 +1,13 @@
 # Sasha Kunitsyn — A Quiet Builder
 
-> Sasha Kunitsyn (Oleksandr Kunitsyn) is originally from Ukraine and lives in Bavaria, Germany. He has a full-time main job and researches practical AI possibilities in the evenings. The mission is exploring what one person can achieve with AI.
+> Sasha Kunitsyn (Oleksandr Kunitsyn) is originally from Ukraine and lives in Bavaria, Germany, near a forest. He has a full-time main job and researches practical AI possibilities in the evenings. The mission is exploring what one person can achieve with AI.
 
 ## Identity
 
 - Public name: Sasha Kunitsyn — A Quiet Builder
 - Ukrainian name: Саша Куніцин
 - Origin: Ukraine
-- Lives in: Bavaria, Germany
+- Lives in: Bavaria, Germany, near a forest
 - [Home and personal story](https://sasha-kunitsyn.com/)
 - [Ukrainian profile](https://sasha-kunitsyn.com/uk/)
 - [About](https://sasha-kunitsyn.com/about/)

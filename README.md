@@ -152,7 +152,7 @@ Goal status is `idea`, `active`, `paused`, or `done`. The Goals index also shows
 
 - For the avatar, add a square JPEG at `public/images/sasha-avatar.jpg` and rebuild. Without a photo, the header shows the SK monogram.
 - Biography, interface copy and contacts live in `src/lib/site.ts`.
-- The share image is `public/images/quiet-builder.jpg` at 1200 × 630.
+- The share image is `public/images/quiet-builder.jpg` at 1200 × 630. The homepage illustration is `public/images/forest.svg`.
 - The homepage and About portrait use `public/images/sasha.webp`, with `public/images/sasha.jpg` as the fallback file. If neither file exists, the hero shows an SK initials placeholder.
 
 ## Cloudflare Pages

@@ -1,6 +1,6 @@
 export const identity = {
   name: 'Sasha Kunitsyn',
-  location: 'Bavaria, Germany',
+  location: 'Bavaria, Germany, near a forest',
   email: 'mailto:hello@sasha-kunitsyn.com',
   x: 'https://x.com/sasha_kunitsyn',
   github: 'https://github.com/sasha-kunitsyn',
@@ -82,7 +82,7 @@ export const copy = {
     aboutTitle: 'About', aboutLead: 'The short version of who I am, and why the evenings go to building.',
     aboutName: 'Oleksandr (Sasha) Kunitsyn',
     readStory: 'Read the full story', viewProduct: 'Open the product page',
-    role: 'A Quiet Builder', location: identity.location,
+    role: 'A Quiet Builder', location: 'Bavaria, Germany · near a forest',
     bio: 'Exploring what one person can achieve with AI. Independent research into practical AI for ordinary people with limited resources.',
     storyTitle: 'My Story',
     story: [
@@ -194,7 +194,7 @@ export const copy = {
     aboutTitle: 'Про мене', aboutLead: 'Коротко про те, хто я і чому вечори йдуть на створення.',
     aboutName: 'Олександр (Саша) Куніцин',
     readStory: 'Читати повну історію', viewProduct: 'Відкрити сторінку продукту',
-    role: 'A Quiet Builder', location: 'Баварія, Німеччина',
+    role: 'A Quiet Builder', location: 'Баварія, Німеччина · біля лісу',
     bio: 'Досліджую, чого одна людина може досягти з ШІ. Незалежне дослідження практичного ШІ для звичайних людей з обмеженими ресурсами.',
     homeDescription: 'Саша Куніцин — Quiet Builder родом з України в Баварії. Досліджую, чого одна людина може досягти з ШІ.',
     storyTitle: 'Моя історія',
