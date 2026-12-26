@@ -1,53 +1,98 @@
 ---
-import { copy, exporter, identity, languagePaths, pathFor, type Lang } from '../../lib/site';
-import { listNotes } from '../../lib/notes';
+import { copy, identity, languagePaths, pathFor, type Lang } from '../../lib/site';
+import { listCases, listDiary, listGoals, listProjects, slugOf } from '../../lib/content';
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
 import NoteCard from '../../components/NoteCard.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
 
 export const getStaticPaths = languagePaths;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
-const notes = await listNotes(lang);
+const notes = await listDiary(lang);
+const cases = await listCases(lang);
+const projects = await listProjects(lang);
+const goals = await listGoals(lang);
+const featuredCase = cases.find(entry => entry.data.featured) ?? cases[0];
 const title = identity.name + ' — ' + t.role;
 const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.location + '.';
 ---
 <Page {lang} {title} {description} kind="home">
   <section class="hero">
+    <img class="hero-art" src="/images/alps.webp" srcset="/images/alps-small.webp 800w, /images/alps.webp 1260w" sizes="(max-width: 860px) 92vw, 1120px" width="1260" height="840" alt="" fetchpriority="high" />
     <div class="intro">
       <div class="location"><Icon name="pin" size={17} />{t.location}</div>
       <h1>{identity.name} <em>— {t.role}</em></h1>
       <p>{t.bio}</p>
-    </div>
-    <img class="alps" src="/images/alps.webp" srcset="/images/alps-small.webp 800w, /images/alps.webp 1260w" sizes="(max-width: 760px) 98vw, (max-width: 1220px) 50vw, 616px" width="1260" height="840" alt="" fetchpriority="high" />
-  </section>
-  <section class="row">
-    <h2><Icon name="book" size={23} />{t.storyTitle}</h2>
-    <div class="story">
-      <div class="prose">
-        {t.story.map(paragraph => <p>{paragraph}</p>)}
-        <p class="closing">{t.closing[0]}<br />{t.closing[1]}</p>
+      <p class="who">{t.story[1]}</p>
+      <div class="shift" role="group" aria-label={t.shift}>
+        <button type="button" data-shift="day">{t.day}</button>
+        <button type="button" data-shift="evening" aria-pressed="true">{t.evening}</button>
       </div>
+      <p class="shift-copy"><span class="day">{t.dayLine}</span><span class="evening">{t.eveningLine}</span></p>
       <div class="contacts">
-        <a class="primary" href={identity.x}><Icon name="x" />{t.follow}</a>
-        <a href={identity.github}><Icon name="github" />GitHub</a>
-        <a href={identity.email}><Icon name="mail" />Email</a>
+        <a class="primary" href={pathFor(lang, 'about/')}>{t.readStory}</a>
+        <a href={pathFor(lang, 'now/')}>{t.now}</a>
+        <a href={identity.x}><Icon name="x" />{t.follow}</a>
       </div>
     </div>
   </section>
-  <section class="row">
-    <h2><Icon name="note" size={23} />{t.latest}</h2>
+
+  <section class="section reveal">
+    <h2>{t.latest}</h2>
     <div class="cards">
       {notes.slice(0, 3).map(note => <NoteCard {lang} {note} heading="h3" />)}
-      <a class="text-link" href={pathFor(lang, 'notes/')}>{t.all}<Icon name="right" /></a>
+      <a class="text-link" href={pathFor(lang, 'diary/')}>{t.diary}<Icon name="right" /></a>
     </div>
   </section>
-  <section id="now" class="row">
-    <h2><Icon name="box" size={23} />{t.projects}</h2>
-    <div class="prose">
-      <p>{t.status}</p>
-      <p><a href={pathFor(lang, exporter.path)}>{exporter.name}</a> {t.tool.homeTail}</p>
+
+  <section class="section reveal">
+    <h2>{t.featuredCase}</h2>
+    {featuredCase ? (
+      <a class="tile" href={pathFor(lang, 'cases/' + slugOf(featuredCase) + '/')}>
+        <p class="kicker">{t.cases}</p>
+        <h3>{featuredCase.data.title}</h3>
+        <p><strong>{t.pain}.</strong> {featuredCase.data.pain}</p>
+        <p><strong>{t.outcome}.</strong> {featuredCase.data.outcome}</p>
+      </a>
+    ) : (
+      <div class="empty"><p>{t.casesEmpty}</p><p><a class="text-link" href={pathFor(lang, 'cases/')}>{t.cases}<Icon name="right" /></a></p></div>
+    )}
+  </section>
+
+  <section class="section reveal">
+    <h2>{t.activeProjects}</h2>
+    <div class="bento">
+      {projects.map(project => (
+        <a class="tile span-12" href={pathFor(lang, 'projects/' + slugOf(project) + '/')}>
+          <StatusBadge label={t.statusLabel} value={t.statusNames[project.data.status]} />
+          <h3>{project.data.title}</h3>
+          <p>{project.data.description}</p>
+        </a>
+      ))}
     </div>
+    <p class="contacts"><a class="text-link" href={pathFor(lang, 'projects/')}>{t.projects}<Icon name="right" /></a></p>
+    <p class="tool-tail"><a class="text-link" href={pathFor(lang, 'tools/ai-md-exporter/')}>AI MD Exporter</a> {t.tool.homeTail}</p>
+  </section>
+
+  <section class="section reveal">
+    <h2>{t.currentGoals}</h2>
+    {goals.length ? (
+      <div class="cards">
+        {goals.map(goal => (
+          <a class="card" href={pathFor(lang, 'goals/' + slugOf(goal) + '/')}>
+            <StatusBadge label={t.statusLabel} value={t.statusNames[goal.data.status]} />
+            <h3>{goal.data.title}</h3>
+            <p>{goal.data.progress}</p>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <p>{t.mission}</p>
+        <p><a class="text-link" href={pathFor(lang, 'goals/')}>{t.goals}<Icon name="right" /></a></p>
+      </div>
+    )}
   </section>
 </Page>

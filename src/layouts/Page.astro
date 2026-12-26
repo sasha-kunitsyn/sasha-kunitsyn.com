@@ -11,6 +11,7 @@ type Props = {
   lang: Lang;
   title: string;
   description: string;
+  draft?: boolean;
 } & (
   | { kind: 'home' | 'error' }
   | { kind: 'list'; notes: Note[] }
@@ -20,6 +21,7 @@ type Props = {
 
 const props = Astro.props;
 const { lang, kind, title, description } = props;
+const draft = Boolean(props.draft || (props.kind === 'article' && props.note.data.draft));
 const t = copy[lang];
 const home = pathFor(lang);
 const origin = Astro.site!.origin;
@@ -40,8 +42,10 @@ const personId = origin + '/#sasha-kunitsyn';
 const author = { '@id': personId };
 const person = {
   '@type': 'Person', '@id': personId,
-  name: identity.name, alternateName: ['Oleksandr Kunitsyn', 'Олександр Куніцин', 'Саша Куніцин'],
-  description: t.bio, url: origin + '/', email: identity.email.replace(/^mailto:/, ''),
+  name: identity.name, alternateName: ['Oleksandr Kunitsyn', 'Олександр Куніцин'],
+  jobTitle: 'Independent researcher of practical AI',
+  description: 'Independent researcher of practical AI, based in Germany. ' + t.bio,
+  url: origin + '/', email: identity.email.replace(/^mailto:/, ''),
   nationality: { '@type': 'Country', name: 'Ukraine' },
   homeLocation: { '@type': 'Place', name: identity.location },
   knowsAbout: ['AI agents', 'digital products', 'practical AI systems', 'workflow automation', 'static websites'],
@@ -81,20 +85,37 @@ const installVideo = props.kind === 'tool' ? {
   uploadDate: exporter.uploadDate, duration: exporter.duration,
 } : undefined;
 const pageNode = props.kind === 'article' ? { ...article(props.note), mainEntityOfPage: url }
-  : props.kind === 'list' ? { '@type': 'CollectionPage', url, inLanguage: lang, name: title, description, hasPart: props.notes.map(article) }
+  : props.kind === 'list' ? { '@type': 'CollectionPage', url, inLanguage: lang, name: title, description, hasPart: props.notes.filter(note => !note.data.draft).map(article) }
   : props.kind === 'tool' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description, mainEntity: { '@id': softwareId }, video: { '@id': videoId } }
   : props.kind === 'page' ? { '@type': 'WebPage', url, inLanguage: lang, name: title, description }
   : { '@type': 'ProfilePage', url, inLanguage: lang, name: title, description, mainEntity: author };
+const section = path.split('/')[0];
+const sectionName = ({
+  diary: t.diary, notes: t.notes, cases: t.cases, projects: t.projects, goals: t.goals,
+  about: t.about, now: t.now, contact: t.contact, tags: t.tags, privacy: t.privacy,
+  tools: exporter.name,
+} as Record<string, string>)[section] ?? '';
+const sectionPath = section === 'tools' ? exporter.path : section ? section + '/' : '';
 const trail = [
   { name: t.home, item: absolute(home) },
-  { name: t.notes, item: absolute(pathFor(lang, 'notes/')) },
-  ...(props.kind === 'article' ? [{ name: props.note.data.title, item: url }] : []),
+  ...(sectionName ? [{ name: sectionName, item: absolute(pathFor(lang, section === 'notes' || props.kind === 'article' || props.kind === 'list' ? 'notes/' : sectionPath)) }] : []),
+  ...(path && path !== sectionPath && path !== 'notes/' && sectionName ? [{ name: title.replace(' — ' + identity.name, ''), item: url }] : []),
 ];
+const showCrumbs = !isError && kind !== 'home' && path !== 'privacy/' && path !== exporter.path;
 const schema = {
   '@context': 'https://schema.org',
-  '@graph': [person, website, pageNode, ...(software ? [software] : []), ...(installVideo ? [installVideo] : []), ...(props.kind === 'list' || props.kind === 'article' ? [breadcrumb(trail)] : [])],
+  '@graph': [person, website, pageNode, ...(software ? [software] : []), ...(installVideo ? [installVideo] : []), ...(showCrumbs ? [breadcrumb(trail)] : [])],
 };
 const onPrivacy = props.kind === 'page' && props.path === 'privacy/';
+const nav = [
+  { href: home, label: t.home, current: kind === 'home' },
+  { href: pathFor(lang, 'diary/'), label: t.diary, current: ['diary', 'notes'].includes(section) || props.kind === 'article' || props.kind === 'list' },
+  { href: pathFor(lang, 'cases/'), label: t.cases, current: section === 'cases' },
+  { href: pathFor(lang, 'projects/'), label: t.projects, current: section === 'projects' || path === exporter.path },
+  { href: pathFor(lang, 'goals/'), label: t.goals, current: section === 'goals' },
+  { href: pathFor(lang, 'about/'), label: t.about, current: section === 'about' },
+];
+const hideFromIndex = isError || draft;
 ---
 <!doctype html>
 <html lang={lang} id="top">
@@ -107,13 +128,29 @@ const onPrivacy = props.kind === 'page' && props.path === 'privacy/';
     <meta name="theme-color" content="#0B0D10" />
     <link rel="icon" type="image/svg+xml" href="/images/sk.svg" />
     <link rel="canonical" href={url} />
-    {isError ? <meta name="robots" content="noindex" /> : (
+    <link rel="alternate" type="application/rss+xml" title={brand + ' · ' + t.diary} href={absolute(pathFor(lang, 'diary/rss.xml'))} />
+    {hideFromIndex && <meta name="robots" content="noindex" />}
+    {!isError && (
       <>
         {locales.map(l => <link rel="alternate" hreflang={l} href={absolute(pathFor(l, path))} />)}
         <link rel="alternate" hreflang="x-default" href={absolute(pathFor('en', path))} />
         <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
       </>
     )}
+    <script is:inline id="theme-boot">
+      (() => {
+        const root = document.documentElement;
+        const storedTheme = localStorage.getItem('theme');
+        const theme = storedTheme === 'light' || storedTheme === 'dark'
+          ? storedTheme
+          : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        const storedShift = localStorage.getItem('shift');
+        root.dataset.theme = theme;
+        root.dataset.shift = storedShift === 'day' ? 'day' : 'evening';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4EFE6' : '#0B0D10');
+      })();
+    </script>
     <meta property="og:type" content={kind === 'article' ? 'article' : kind === 'home' ? 'profile' : 'website'} />
     <meta property="og:site_name" content={brand} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'uk_UA'} />
@@ -124,7 +161,7 @@ const onPrivacy = props.kind === 'page' && props.path === 'privacy/';
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />
-    {kind === 'article' && <meta property="article:published_time" content={props.note.data.published} />}
+    {kind === 'article' && !draft && <meta property="article:published_time" content={props.note.data.published} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@sasha_kunitsyn" />
     <meta name="twitter:title" content={title} />
@@ -133,30 +170,77 @@ const onPrivacy = props.kind === 'page' && props.path === 'privacy/';
     <meta name="twitter:image:alt" content={imageAlt} />
   </head>
   <body>
+    <div class="progress" aria-hidden="true"></div>
     <a class="skip" href="#content">{t.skip}</a>
-    <header class="shell">
+    <header class="shell site-header">
       <a class="mark" href={home} aria-label={identity.name + ' · ' + t.home}>
         {hasAvatar ? <img class="avatar" height="48" width="48" alt={identity.name} src={avatar} />
           : <img height="42" width="58" alt="" src="/images/sk.svg" />}
       </a>
-      <nav aria-label={lang === 'uk' ? 'Навігація' : 'Navigation'}>
-        <a href={home} aria-current={kind === 'home' ? 'page' : undefined}>{t.home}</a>
-        <a href={home + 'notes/'} aria-current={kind === 'list' ? 'page' : kind === 'article' ? 'true' : undefined}>{t.notes}</a>
-        <a class="now" href={home + '#now'}>{t.now}</a>
+      <nav class="primary-nav" aria-label={lang === 'uk' ? 'Навігація' : 'Navigation'}>
+        {nav.map(item => (
+          <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+        ))}
       </nav>
-      <div class="languages" role="group" aria-label="Language / Мова">
-        <a lang="en" href={pathFor('en', path)} aria-label="EN — English" aria-current={!isError && lang === 'en' ? 'page' : undefined}>EN</a>
-        <span aria-hidden="true">/</span>
-        <a lang="uk" href={pathFor('uk', path)} aria-label="UA — Українська" aria-current={!isError && lang === 'uk' ? 'page' : undefined}>UA</a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label={t.theme}>
+          <span class="theme-icon theme-icon-dark"><Icon name="moon" size={18} /></span>
+          <span class="theme-icon theme-icon-light"><Icon name="sun" size={18} /></span>
+        </button>
+        <div class="languages" role="group" aria-label="Language / Мова">
+          <a lang="en" href={pathFor('en', path)} aria-label="EN — English" aria-current={!isError && lang === 'en' ? 'page' : undefined}>EN</a>
+          <span aria-hidden="true">/</span>
+          <a lang="uk" href={pathFor('uk', path)} aria-label="UA — Українська" aria-current={!isError && lang === 'uk' ? 'page' : undefined}>UA</a>
+        </div>
+        <details class="menu">
+          <summary aria-label={t.menu}><Icon name="menu" size={20} /></summary>
+          <nav aria-label={t.menu}>
+            {nav.map(item => (
+              <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
     <main id="content" class="shell"><slot /></main>
     <footer class="shell">
       <span>© {new Date().getUTCFullYear()} {identity.name}</span>
       <nav aria-label={lang === 'uk' ? 'Підвал' : 'Footer'}>
+        <a href={pathFor(lang, 'now/')}>{t.now}</a>
+        <a href={pathFor(lang, 'contact/')}>{t.contact}</a>
+        <a href={pathFor(lang, 'tags/')}>{t.tags}</a>
+        <a href={pathFor(lang, 'diary/rss.xml')}>{t.rss}</a>
+        <a href={pathFor(lang, 'notes/')}>{t.notes}</a>
         <a href={pathFor(lang, 'privacy/')} aria-current={onPrivacy ? 'page' : undefined}>{t.privacy}</a>
         <a href="#top">{t.top} <Icon name="up" size={15} /></a>
       </nav>
     </footer>
+    <script>
+      const root = document.documentElement;
+      const themeButton = document.querySelector('[data-theme-toggle]');
+      const applyTheme = (theme: string) => {
+        root.dataset.theme = theme;
+        localStorage.setItem('theme', theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4EFE6' : '#0B0D10');
+      };
+      themeButton?.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+      });
+      document.querySelectorAll<HTMLButtonElement>('button[data-shift]').forEach(button => {
+        button.addEventListener('click', () => {
+          const shift = button.dataset.shift === 'day' ? 'day' : 'evening';
+          root.dataset.shift = shift;
+          localStorage.setItem('shift', shift);
+          document.querySelectorAll('button[data-shift]').forEach(node => {
+            node.setAttribute('aria-pressed', String((node as HTMLElement).dataset.shift === shift));
+          });
+        });
+      });
+      const current = root.dataset.shift === 'day' ? 'day' : 'evening';
+      document.querySelectorAll('button[data-shift]').forEach(node => {
+        node.setAttribute('aria-pressed', String((node as HTMLElement).dataset.shift === current));
+      });
+    </script>
   </body>
 </html>

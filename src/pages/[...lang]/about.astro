@@ -1,0 +1,29 @@
+---
+import { copy, identity, languagePaths, type Lang } from '../../lib/site';
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+
+export const getStaticPaths = languagePaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<Page {lang} kind="page" path="about/" title={t.aboutTitle + ' — ' + identity.name} description={t.aboutLead}>
+  <div class="page-hero">
+    <p class="kicker">{t.about}</p>
+    <h1>{t.aboutTitle}</h1>
+    <p>{t.aboutName}</p>
+    <p>{t.aboutLead}</p>
+  </div>
+  <div class="reading">
+    <div class="prose">
+      {t.story.map(paragraph => <p>{paragraph}</p>)}
+      <p class="closing">{t.closing[0]}<br />{t.closing[1]}</p>
+    </div>
+    <div class="contacts">
+      <a class="primary" href={identity.x}><Icon name="x" />{t.follow}</a>
+      <a href={identity.github}><Icon name="github" />GitHub</a>
+      <a href={identity.email}><Icon name="mail" />Email</a>
+    </div>
+  </div>
+</Page>
