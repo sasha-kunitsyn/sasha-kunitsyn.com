@@ -144,9 +144,7 @@ const hideFromIndex = isError || draft;
         const theme = storedTheme === 'light' || storedTheme === 'dark'
           ? storedTheme
           : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        const storedShift = localStorage.getItem('shift');
         root.dataset.theme = theme;
-        root.dataset.shift = storedShift === 'day' ? 'day' : 'evening';
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'light' ? '#F4EFE6' : '#0B0D10');
       })();
@@ -226,20 +224,6 @@ const hideFromIndex = isError || draft;
       };
       themeButton?.addEventListener('click', () => {
         applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
-      });
-      document.querySelectorAll<HTMLButtonElement>('button[data-shift]').forEach(button => {
-        button.addEventListener('click', () => {
-          const shift = button.dataset.shift === 'day' ? 'day' : 'evening';
-          root.dataset.shift = shift;
-          localStorage.setItem('shift', shift);
-          document.querySelectorAll('button[data-shift]').forEach(node => {
-            node.setAttribute('aria-pressed', String((node as HTMLElement).dataset.shift === shift));
-          });
-        });
-      });
-      const current = root.dataset.shift === 'day' ? 'day' : 'evening';
-      document.querySelectorAll('button[data-shift]').forEach(node => {
-        node.setAttribute('aria-pressed', String((node as HTMLElement).dataset.shift === current));
       });
     </script>
   </body>

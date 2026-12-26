@@ -38,11 +38,6 @@ const description = lang === 'uk' ? copy.uk.homeDescription : t.bio + ' ' + t.lo
       <p>{t.positioning}</p>
       <p class="who">{t.story[1]}</p>
       <p class="formula">{t.formula}</p>
-      <div class="shift" role="group" aria-label={t.shift}>
-        <button type="button" data-shift="day">{t.day}</button>
-        <button type="button" data-shift="evening" aria-pressed="true">{t.evening}</button>
-      </div>
-      <p class="shift-copy"><span class="day">{t.dayLine}</span><span class="evening">{t.eveningLine}</span></p>
       <div class="contacts">
         <a class="primary" href={pathFor(lang, 'about/')}>{t.readStory}</a>
         <a href={pathFor(lang, 'now/')}>{t.now}</a>

@@ -11,7 +11,6 @@
   --gold-2: #f0d7a2;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
   --hero-wash: linear-gradient(90deg, rgba(9, 11, 14, 0.92) 0%, rgba(9, 11, 14, 0.55) 48%, rgba(9, 11, 14, 0.18) 100%);
-  --day-wash: linear-gradient(90deg, rgba(18, 28, 38, 0.78) 0%, rgba(18, 28, 38, 0.28) 100%);
 }
 [data-theme='light'] {
   color-scheme: light;
@@ -25,7 +24,6 @@
   --gold-2: #6f521c;
   --shadow: 0 18px 40px rgba(70, 52, 24, 0.08);
   --hero-wash: linear-gradient(90deg, rgba(244, 239, 230, 0.97) 0%, rgba(244, 239, 230, 0.82) 46%, rgba(244, 239, 230, 0.42) 100%);
-  --day-wash: linear-gradient(90deg, rgba(244, 239, 230, 0.88) 0%, rgba(232, 220, 196, 0.35) 100%);
 }
 :root {
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
@@ -65,7 +63,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .shell { width: min(1120px, 90%); margin-inline: auto }
 .site-header, nav, nav a, .languages, .languages a, footer, footer a,
-.location, .contacts, .contacts a, .text-link, .meta, .header-tools, .shift, .shift button {
+.location, .contacts, .contacts a, .text-link, .meta, .header-tools {
   display: flex;
   align-items: center;
 }
@@ -97,7 +95,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   background: var(--gold);
 }
 .header-tools { gap: 12px }
-.theme-toggle, .shift button, .menu summary {
+.theme-toggle, .menu summary {
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--ink);
@@ -159,7 +157,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   z-index: -1;
   background: var(--hero-wash);
 }
-[data-shift='day'] .hero::after { background: var(--day-wash) }
 .intro { width: min(560px, 100%) }
 .hero-person { display: flex; align-items: center; gap: 14px; margin-bottom: 8px }
 .portrait {
@@ -203,29 +200,7 @@ h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 640; letter-spacing: 
   letter-spacing: -.012em;
 }
 .intro p { max-width: 46ch; text-wrap: pretty }
-.shift {
-  gap: 8px;
-  margin-top: 22px;
-  width: fit-content;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 80%, transparent);
-}
-.shift button {
-  min-width: 88px;
-  padding: 0 14px;
-  border: 0;
-  background: transparent;
-  font: 600 .86rem/1 Inter Variable, sans-serif;
-}
-.shift button[aria-pressed='true'] {
-  background: var(--gold);
-  color: #1c160c;
-}
-.shift-copy { margin-top: 14px; color: var(--muted); min-height: 1.6em }
-[data-shift='day'] .shift-copy .evening, [data-shift='evening'] .shift-copy .day { display: none }
-.contacts { flex-wrap: wrap; gap: 12px; margin-top: 28px }
+.contacts { flex-wrap: wrap; gap: 12px; margin-top: 22px }
 .contacts a, .button {
   justify-content: center;
   flex: none;
@@ -306,7 +281,6 @@ h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 640; letter-spacing: 
 .section .text-link, .empty a, .tool-tail { min-height: 44px }
 .empty, .tool-tail, .section .contacts { margin-top: 14px }
 .empty p + p { margin-top: 8px }
-[data-theme='light'] .shift button[aria-pressed='true'],
 [data-theme='light'] .contacts a.primary,
 [data-theme='light'] .button.primary,
 [data-theme='light'] .tool .download {
