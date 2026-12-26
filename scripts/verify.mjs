@@ -76,7 +76,7 @@ const frontmatter = (lang, slug) => readFileSync('src/content/diary/' + lang + '
 const field = (source, name) => source.match(new RegExp('^' + name + ': "([^"]+)"', 'm'))?.[1];
 const modifiedOf = source => field(source, 'updated') ?? field(source, 'modified') ?? field(source, 'published');
 const personId = origin + '/#sasha-kunitsyn';
-const ukHomeDescription = 'Олександр (Саша) Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.';
+const ukHomeDescription = 'Саша Куніцин — Quiet Builder родом з України в Баварії. Вечорами після роботи створюю цифрові продукти й ШІ-системи. Без хайпу.';
 const imageAlt = {
   en: 'Sasha Kunitsyn — A Quiet Builder · Bavaria, Germany',
   uk: 'Саша Куніцин — A Quiet Builder. Особистий сайт і польові нотатки про цифрові продукти та ШІ-системи.',
@@ -126,7 +126,7 @@ const privacyCopy = {
     'Questions? Write to <a href="mailto:hello@sasha-kunitsyn.com">hello@sasha-kunitsyn.com</a>.',
   ],
   uk: [
-    'Це особистий некомерційний сайт Олександра (Саші) Куніцина.',
+    'Це особистий некомерційний сайт Саші Куніцина.',
     'Тут немає cookies, скриптів аналітики, реклами чи сторонніх трекерів. На сторінках немає акаунтів, форм збору даних і пікселів відстеження.',
     'Сайт працює як статичні HTML-сторінки на хостингу Cloudflare Pages. Як і будь-який хостинг, Cloudflare обробляє базові технічні дані запитів (зокрема IP-адресу та заголовки браузера), щоб віддавати сторінки й захищати сервіс. Я сам ці дані не збираю і не зберігаю.',
     'Якщо ви напишете на <a href="mailto:hello@sasha-kunitsyn.com">hello@sasha-kunitsyn.com</a>, я бачу лише ваш лист і використовую його тільки для відповіді.',
@@ -199,7 +199,7 @@ for (const file of files) {
   }
   if (path === '/') includes(visible, "I'm originally from Ukraine, and now I live in Germany.", file);
   if (path === '/uk/') {
-    includes(visible, 'Мене звати Олександр Куніцин, але всі кличуть Саша.', file);
+    includes(visible, 'Мене звати Саша Куніцин.', file);
     includes(html, 'name="description" content="' + ukHomeDescription + '"', file);
     includes(html, 'property="og:description" content="' + ukHomeDescription + '"', file);
   }
