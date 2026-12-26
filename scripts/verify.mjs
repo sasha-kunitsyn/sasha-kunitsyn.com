@@ -209,7 +209,7 @@ for (const file of files) {
     const fullName = lang === 'uk' ? 'Олександр (Саша) Куніцин' : 'Oleksandr (Sasha) Kunitsyn';
     assert.ok(!visible.includes(fullName), file + ' shows the full name');
     includes(html, lang === 'uk' ? 'Про Сашу Куніцина' : 'About Sasha Kunitsyn', file);
-    includes(visible, lang === 'uk' ? 'У мене тиха мишка.' : 'I have a quiet mouse.', file);
+    includes(visible, lang === 'uk' ? 'У мене тиха мишка.' : 'I have a silent mouse.', file);
   }
   if (base === '/privacy/') {
     assert.equal(html.match(/href="mailto:hello@sasha-kunitsyn.com"/g)?.length, 2, file + ' mailto links');

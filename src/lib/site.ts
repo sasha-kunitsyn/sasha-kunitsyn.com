@@ -82,7 +82,7 @@ export const copy = {
     bio: 'Exploring what one person can achieve with AI. Independent research into practical AI for ordinary people with limited resources.',
     storyTitle: 'My Story',
     story: [
-      'I have a quiet mouse. And I often talk to AI in a whisper. Because my family is already asleep.',
+      'I have a silent mouse. And I often talk to AI in a whisper. Because my family is already asleep.',
       "I'm 46. I'm originally from Ukraine, and now I live in Germany. I have a full-time main job and research in the evenings.",
       'I look at practical AI possibilities for ordinary people with limited resources. I research on equal terms with the reader, not as a guru.',
       'The public formula is simple: research question, experiment, result, experience.',
